@@ -1,0 +1,15 @@
+/Users/jayceonchang/VibeCode/elsa-statemachine/ElsaStateMachine.Workflows/bin/Debug/net8.0/ElsaStateMachine.Workflows.deps.json
+/Users/jayceonchang/VibeCode/elsa-statemachine/ElsaStateMachine.Workflows/bin/Debug/net8.0/ElsaStateMachine.Workflows.dll
+/Users/jayceonchang/VibeCode/elsa-statemachine/ElsaStateMachine.Workflows/bin/Debug/net8.0/ElsaStateMachine.Workflows.pdb
+/Users/jayceonchang/VibeCode/elsa-statemachine/ElsaStateMachine.Workflows/bin/Debug/net8.0/ElsaStateMachine.Core.dll
+/Users/jayceonchang/VibeCode/elsa-statemachine/ElsaStateMachine.Workflows/bin/Debug/net8.0/ElsaStateMachine.Core.pdb
+/Users/jayceonchang/VibeCode/elsa-statemachine/ElsaStateMachine.Workflows/obj/Debug/net8.0/ElsaStateMachine.Workflows.csproj.AssemblyReference.cache
+/Users/jayceonchang/VibeCode/elsa-statemachine/ElsaStateMachine.Workflows/obj/Debug/net8.0/ElsaStateMachine.Workflows.GeneratedMSBuildEditorConfig.editorconfig
+/Users/jayceonchang/VibeCode/elsa-statemachine/ElsaStateMachine.Workflows/obj/Debug/net8.0/ElsaStateMachine.Workflows.AssemblyInfoInputs.cache
+/Users/jayceonchang/VibeCode/elsa-statemachine/ElsaStateMachine.Workflows/obj/Debug/net8.0/ElsaStateMachine.Workflows.AssemblyInfo.cs
+/Users/jayceonchang/VibeCode/elsa-statemachine/ElsaStateMachine.Workflows/obj/Debug/net8.0/ElsaStateMachine.Workflows.csproj.CoreCompileInputs.cache
+/Users/jayceonchang/VibeCode/elsa-statemachine/ElsaStateMachine.Workflows/obj/Debug/net8.0/ElsaStat.32C9DF68.Up2Date
+/Users/jayceonchang/VibeCode/elsa-statemachine/ElsaStateMachine.Workflows/obj/Debug/net8.0/ElsaStateMachine.Workflows.dll
+/Users/jayceonchang/VibeCode/elsa-statemachine/ElsaStateMachine.Workflows/obj/Debug/net8.0/refint/ElsaStateMachine.Workflows.dll
+/Users/jayceonchang/VibeCode/elsa-statemachine/ElsaStateMachine.Workflows/obj/Debug/net8.0/ElsaStateMachine.Workflows.pdb
+/Users/jayceonchang/VibeCode/elsa-statemachine/ElsaStateMachine.Workflows/obj/Debug/net8.0/ref/ElsaStateMachine.Workflows.dll

@@ -1,0 +1,11 @@
+/Users/jayceonchang/VibeCode/elsa-statemachine/ElsaStateMachine.Core/bin/Debug/net8.0/ElsaStateMachine.Core.deps.json
+/Users/jayceonchang/VibeCode/elsa-statemachine/ElsaStateMachine.Core/bin/Debug/net8.0/ElsaStateMachine.Core.dll
+/Users/jayceonchang/VibeCode/elsa-statemachine/ElsaStateMachine.Core/bin/Debug/net8.0/ElsaStateMachine.Core.pdb
+/Users/jayceonchang/VibeCode/elsa-statemachine/ElsaStateMachine.Core/obj/Debug/net8.0/ElsaStateMachine.Core.GeneratedMSBuildEditorConfig.editorconfig
+/Users/jayceonchang/VibeCode/elsa-statemachine/ElsaStateMachine.Core/obj/Debug/net8.0/ElsaStateMachine.Core.AssemblyInfoInputs.cache
+/Users/jayceonchang/VibeCode/elsa-statemachine/ElsaStateMachine.Core/obj/Debug/net8.0/ElsaStateMachine.Core.AssemblyInfo.cs
+/Users/jayceonchang/VibeCode/elsa-statemachine/ElsaStateMachine.Core/obj/Debug/net8.0/ElsaStateMachine.Core.csproj.CoreCompileInputs.cache
+/Users/jayceonchang/VibeCode/elsa-statemachine/ElsaStateMachine.Core/obj/Debug/net8.0/ElsaStateMachine.Core.dll
+/Users/jayceonchang/VibeCode/elsa-statemachine/ElsaStateMachine.Core/obj/Debug/net8.0/refint/ElsaStateMachine.Core.dll
+/Users/jayceonchang/VibeCode/elsa-statemachine/ElsaStateMachine.Core/obj/Debug/net8.0/ElsaStateMachine.Core.pdb
+/Users/jayceonchang/VibeCode/elsa-statemachine/ElsaStateMachine.Core/obj/Debug/net8.0/ref/ElsaStateMachine.Core.dll

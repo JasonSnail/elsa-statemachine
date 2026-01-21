@@ -1,0 +1,22 @@
+﻿<Project Sdk="Microsoft.NET.Sdk">
+
+  <ItemGroup>
+    <ProjectReference Include="..\ElsaStateMachine.Core\ElsaStateMachine.Core.csproj" />
+    <ProjectReference Include="..\ElsaStateMachine.Workflows\ElsaStateMachine.Workflows.csproj" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <PackageReference Include="Elsa" Version="3.5.3" />
+    <PackageReference Include="Elsa.CSharp" Version="3.5.3" />
+    <PackageReference Include="Elsa.EntityFrameworkCore.Sqlite" Version="3.5.3" />
+    <PackageReference Include="Microsoft.Extensions.Hosting" Version="10.0.2" />
+    <PackageReference Include="Microsoft.Extensions.Logging.Console" Version="10.0.2" />
+  </ItemGroup>
+
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <RootNamespace>ElsaStateMachine.Host</RootNamespace>
+    <TargetFramework>net8.0</TargetFramework>
+  </PropertyGroup>
+
+</Project>

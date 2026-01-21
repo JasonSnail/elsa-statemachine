@@ -1,0 +1,49 @@
+{
+  "Events": [
+    {
+      "CEID": 1001,
+      "SignalName": "LOAD_REQUEST",
+      "Parameters": [
+        {
+          "SVID": 10,
+          "Key": "CarrierID",
+          "Type": "String"
+        }
+      ]
+    },
+    {
+      "CEID": 1002,
+      "SignalName": "BIND",
+      "CorrelationIdParameter": "CarrierID",
+      "Parameters": [
+        {
+          "SVID": 10,
+          "Key": "CarrierID",
+          "Type": "String"
+        }
+      ]
+    },
+    {
+      "CEID": 2001,
+      "SignalName": "JOB_START",
+      "Parameters": [
+        {
+          "SVID": 20,
+          "Key": "JobID",
+          "Type": "String"
+        }
+      ]
+    },
+    {
+      "CEID": 2002,
+      "SignalName": "JOB_COMPLETE",
+      "Parameters": [
+        {
+          "SVID": 20,
+          "Key": "JobID",
+          "Type": "String"
+        }
+      ]
+    }
+  ]
+}
