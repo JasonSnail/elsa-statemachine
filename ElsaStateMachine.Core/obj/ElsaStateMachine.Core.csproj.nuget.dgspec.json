@@ -43,6 +43,16 @@
       "frameworks": {
         "net8.0": {
           "targetAlias": "net8.0",
+          "dependencies": {
+            "Elsa": {
+              "target": "Package",
+              "version": "[3.5.3, )"
+            },
+            "Elsa.Workflows.Runtime": {
+              "target": "Package",
+              "version": "[3.5.3, )"
+            }
+          },
           "imports": [
             "net461",
             "net462",

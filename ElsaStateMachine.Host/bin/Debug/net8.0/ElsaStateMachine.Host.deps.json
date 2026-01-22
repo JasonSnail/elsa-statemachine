@@ -2235,6 +2235,10 @@
         }
       },
       "ElsaStateMachine.Core/1.0.0": {
+        "dependencies": {
+          "Elsa": "3.5.3",
+          "Elsa.Workflows.Runtime": "3.5.3"
+        },
         "runtime": {
           "ElsaStateMachine.Core.dll": {
             "assemblyVersion": "1.0.0.0",

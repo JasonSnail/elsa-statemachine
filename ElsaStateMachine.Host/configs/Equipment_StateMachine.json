@@ -1,0 +1,155 @@
+{
+    "WorkflowId": "EquipmentStateMachine",
+    "Type": "Singleton",
+    "SEMI_Standard": "E9",
+    "States": [
+        {
+            "Name": "OFFLINE",
+            "OnEntry": [
+                {
+                    "Type": "WriteLine",
+                    "Props": {
+                        "Text": "[E9] Equipment OFFLINE"
+                    }
+                }
+            ],
+            "AllowedTransitions": [
+                "ATTEMPT_ONLINE"
+            ]
+        },
+        {
+            "Name": "ATTEMPT_ONLINE",
+            "OnEntry": [
+                {
+                    "Type": "WriteLine",
+                    "Props": {
+                        "Text": "[E9] Equipment attempting to go online..."
+                    }
+                }
+            ],
+            "AllowedTransitions": [
+                "IDLE",
+                "OFFLINE"
+            ]
+        },
+        {
+            "Name": "IDLE",
+            "OnEntry": [
+                {
+                    "Type": "WriteLine",
+                    "Props": {
+                        "Text": "[E9] Equipment IDLE - Ready for jobs"
+                    }
+                },
+                {
+                    "Type": "UpdateSemiState",
+                    "Props": {
+                        "EntityType": "Equipment",
+                        "EntityId": "EQ-001",
+                        "State": "IDLE"
+                    }
+                }
+            ],
+            "AllowedTransitions": [
+                "EXECUTING",
+                "ALARM",
+                "OFFLINE"
+            ]
+        },
+        {
+            "Name": "EXECUTING",
+            "OnEntry": [
+                {
+                    "Type": "WriteLine",
+                    "Props": {
+                        "Text": "[E9] Equipment EXECUTING - Processing jobs"
+                    }
+                },
+                {
+                    "Type": "UpdateSemiState",
+                    "Props": {
+                        "EntityType": "Equipment",
+                        "EntityId": "EQ-001",
+                        "State": "EXECUTING"
+                    }
+                }
+            ],
+            "AllowedTransitions": [
+                "IDLE",
+                "ALARM"
+            ]
+        },
+        {
+            "Name": "ALARM",
+            "OnEntry": [
+                {
+                    "Type": "WriteLine",
+                    "Props": {
+                        "Text": "[E9] Equipment ALARM - Error state!"
+                    }
+                },
+                {
+                    "Type": "UpdateSemiState",
+                    "Props": {
+                        "EntityType": "Equipment",
+                        "EntityId": "EQ-001",
+                        "State": "ALARM"
+                    }
+                }
+            ],
+            "AllowedTransitions": [
+                "IDLE"
+            ]
+        }
+    ],
+    "Transitions": [
+        {
+            "From": "OFFLINE",
+            "To": "ATTEMPT_ONLINE",
+            "Trigger": {
+                "Type": "Signal",
+                "Name": "INIT_COMPLETE"
+            }
+        },
+        {
+            "From": "ATTEMPT_ONLINE",
+            "To": "IDLE",
+            "Trigger": {
+                "Type": "Signal",
+                "Name": "ONLINE_SUCCESS"
+            }
+        },
+        {
+            "From": "IDLE",
+            "To": "EXECUTING",
+            "Trigger": {
+                "Type": "Signal",
+                "Name": "JOB_START"
+            }
+        },
+        {
+            "From": "EXECUTING",
+            "To": "IDLE",
+            "Trigger": {
+                "Type": "Signal",
+                "Name": "JOB_COMPLETE"
+            }
+        },
+        {
+            "From": "*",
+            "To": "ALARM",
+            "Trigger": {
+                "Type": "Signal",
+                "Name": "ALARM_SET"
+            }
+        },
+        {
+            "From": "ALARM",
+            "To": "IDLE",
+            "Trigger": {
+                "Type": "Signal",
+                "Name": "ALARM_CLEAR"
+            }
+        }
+    ]
+}

@@ -13,3 +13,4 @@
 /Users/jayceonchang/VibeCode/elsa-statemachine/ElsaStateMachine.Workflows/obj/Debug/net8.0/refint/ElsaStateMachine.Workflows.dll
 /Users/jayceonchang/VibeCode/elsa-statemachine/ElsaStateMachine.Workflows/obj/Debug/net8.0/ElsaStateMachine.Workflows.pdb
 /Users/jayceonchang/VibeCode/elsa-statemachine/ElsaStateMachine.Workflows/obj/Debug/net8.0/ref/ElsaStateMachine.Workflows.dll
+/Users/jayceonchang/VibeCode/elsa-statemachine/ElsaStateMachine.Workflows/obj/Debug/net8.0/ElsaStateMachine.Workflows.sourcelink.json

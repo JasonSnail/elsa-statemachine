@@ -20,6 +20,7 @@
 
   <ItemGroup>
     <ProjectReference Include="..\ElsaStateMachine.Core\ElsaStateMachine.Core.csproj" />
+    <ProjectReference Include="..\ElsaStateMachine.Workflows\ElsaStateMachine.Workflows.csproj" />
   </ItemGroup>
 
 </Project>

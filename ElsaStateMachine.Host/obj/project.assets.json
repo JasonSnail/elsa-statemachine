@@ -2967,6 +2967,10 @@
       "ElsaStateMachine.Core/1.0.0": {
         "type": "project",
         "framework": ".NETCoreApp,Version=v8.0",
+        "dependencies": {
+          "Elsa": "3.5.3",
+          "Elsa.Workflows.Runtime": "3.5.3"
+        },
         "compile": {
           "bin/placeholder/ElsaStateMachine.Core.dll": {}
         },

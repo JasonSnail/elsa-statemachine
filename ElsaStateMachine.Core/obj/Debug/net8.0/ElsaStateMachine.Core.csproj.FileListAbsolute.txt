@@ -9,3 +9,5 @@
 /Users/jayceonchang/VibeCode/elsa-statemachine/ElsaStateMachine.Core/obj/Debug/net8.0/refint/ElsaStateMachine.Core.dll
 /Users/jayceonchang/VibeCode/elsa-statemachine/ElsaStateMachine.Core/obj/Debug/net8.0/ElsaStateMachine.Core.pdb
 /Users/jayceonchang/VibeCode/elsa-statemachine/ElsaStateMachine.Core/obj/Debug/net8.0/ref/ElsaStateMachine.Core.dll
+/Users/jayceonchang/VibeCode/elsa-statemachine/ElsaStateMachine.Core/obj/Debug/net8.0/ElsaStateMachine.Core.csproj.AssemblyReference.cache
+/Users/jayceonchang/VibeCode/elsa-statemachine/ElsaStateMachine.Core/obj/Debug/net8.0/ElsaStateMachine.Core.sourcelink.json
