@@ -15,7 +15,7 @@ Imports System.Reflection
 <Assembly: System.Reflection.AssemblyCompanyAttribute("ElsaStateMachine.Host"),  _
  Assembly: System.Reflection.AssemblyConfigurationAttribute("Debug"),  _
  Assembly: System.Reflection.AssemblyFileVersionAttribute("1.0.0.0"),  _
- Assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+998b79264df5b6048429e56491edac3eea027070"),  _
+ Assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+e249c36399c534a5d909df6105460d873a227542"),  _
  Assembly: System.Reflection.AssemblyProductAttribute("ElsaStateMachine.Host"),  _
  Assembly: System.Reflection.AssemblyTitleAttribute("ElsaStateMachine.Host"),  _
  Assembly: System.Reflection.AssemblyVersionAttribute("1.0.0.0")> 

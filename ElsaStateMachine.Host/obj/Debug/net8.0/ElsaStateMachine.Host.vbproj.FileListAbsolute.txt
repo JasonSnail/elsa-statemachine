@@ -225,8 +225,6 @@
 /Users/jayceonchang/VibeCode/elsa-statemachine/ElsaStateMachine.Host/obj/Debug/net8.0/ElsaStateMachine.Host.MvcApplicationPartsAssemblyInfo.cache
 /Users/jayceonchang/VibeCode/elsa-statemachine/ElsaStateMachine.Host/bin/Debug/net8.0/appsettings.Development.json
 /Users/jayceonchang/VibeCode/elsa-statemachine/ElsaStateMachine.Host/bin/Debug/net8.0/appsettings.json
-/Users/jayceonchang/VibeCode/elsa-statemachine/ElsaStateMachine.Host/bin/Debug/net8.0/configs/Equipment_StateMachine.json
-/Users/jayceonchang/VibeCode/elsa-statemachine/ElsaStateMachine.Host/bin/Debug/net8.0/configs/Foup_Workflow.json
 /Users/jayceonchang/VibeCode/elsa-statemachine/ElsaStateMachine.Host/bin/Debug/net8.0/configs/workflow-definition.schema.json
 /Users/jayceonchang/VibeCode/elsa-statemachine/ElsaStateMachine.Host/bin/Debug/net8.0/gem_config.json
 /Users/jayceonchang/VibeCode/elsa-statemachine/ElsaStateMachine.Host/bin/Debug/net8.0/ElsaStateMachine.Host.staticwebassets.endpoints.json
@@ -246,3 +244,4 @@
 /Users/jayceonchang/VibeCode/elsa-statemachine/ElsaStateMachine.Host/bin/Debug/net8.0/Jint.dll
 /Users/jayceonchang/VibeCode/elsa-statemachine/ElsaStateMachine.Host/bin/Debug/net8.0/ElsaStateMachine.Server.dll
 /Users/jayceonchang/VibeCode/elsa-statemachine/ElsaStateMachine.Host/bin/Debug/net8.0/ElsaStateMachine.Server.pdb
+/Users/jayceonchang/VibeCode/elsa-statemachine/ElsaStateMachine.Host/bin/Debug/net8.0/Stateless.dll

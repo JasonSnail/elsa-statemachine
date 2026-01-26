@@ -5,6 +5,7 @@ using Elsa.EntityFrameworkCore.Modules.Management;
 using Elsa.EntityFrameworkCore.Modules.Runtime;
 using Elsa.Extensions;
 using Elsa.Features.Services;
+using ElsaStateMachine.Core.Extensions;
 using FastEndpoints;
 using Microsoft.AspNetCore.Builder;
 using Microsoft.Extensions.DependencyInjection;
@@ -76,8 +77,11 @@ public static class ElsaServerConfiguration
             configure?.Invoke(elsa);
         });
 
-        // 註冊自訂 Identity Token Service（確保 JWT 包含 Permission claims）
-        services.AddScoped<Elsa.Identity.Contracts.IIdentityTokenService, CustomIdentityTokenService>();
+        // 註冊核心領域服務 (Repository, Domain Service)
+        services.AddCoreDomainServices();
+
+        // 暫時註解：待確認正確介面後啟用
+        // services.AddScoped<Elsa.Identity.Contracts.IIdentityTokenService, CustomIdentityTokenService>();
 
         // 註冊 Startup Task 自動建立預設用戶
         services.AddStartupTask<CreateDefaultUserTask>();

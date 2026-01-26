@@ -1,6 +1,6 @@
 {
   "version": 2,
-  "dgSpecHash": "hDXEHHxL8Xs=",
+  "dgSpecHash": "Gp6VKk9DjYQ=",
   "success": true,
   "projectFilePath": "/Users/jayceonchang/VibeCode/elsa-statemachine/ElsaStateMachine.Workflows/ElsaStateMachine.Workflows.csproj",
   "expectedPackageFiles": [
@@ -84,6 +84,7 @@
     "/Users/jayceonchang/.nuget/packages/scrutor/6.1.0/scrutor.6.1.0.nupkg.sha512",
     "/Users/jayceonchang/.nuget/packages/shortguid/2.0.1/shortguid.2.0.1.nupkg.sha512",
     "/Users/jayceonchang/.nuget/packages/snappier/1.1.6/snappier.1.1.6.nupkg.sha512",
+    "/Users/jayceonchang/.nuget/packages/stateless/5.20.0/stateless.5.20.0.nupkg.sha512",
     "/Users/jayceonchang/.nuget/packages/system.collections.immutable/9.0.0/system.collections.immutable.9.0.0.nupkg.sha512",
     "/Users/jayceonchang/.nuget/packages/system.diagnostics.diagnosticsource/9.0.11/system.diagnostics.diagnosticsource.9.0.11.nupkg.sha512",
     "/Users/jayceonchang/.nuget/packages/system.identitymodel.tokens.jwt/7.1.2/system.identitymodel.tokens.jwt.7.1.2.nupkg.sha512",

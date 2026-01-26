@@ -59,6 +59,10 @@
             "Microsoft.Extensions.Hosting.Abstractions": {
               "target": "Package",
               "version": "[9.0.11, )"
+            },
+            "Stateless": {
+              "target": "Package",
+              "version": "[5.20.0, )"
             }
           },
           "imports": [

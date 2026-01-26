@@ -1473,6 +1473,19 @@
           }
         }
       },
+      "Stateless/5.20.0": {
+        "type": "package",
+        "compile": {
+          "lib/net8.0/Stateless.dll": {
+            "related": ".xml"
+          }
+        },
+        "runtime": {
+          "lib/net8.0/Stateless.dll": {
+            "related": ".xml"
+          }
+        }
+      },
       "System.Diagnostics.DiagnosticSource/9.0.11": {
         "type": "package",
         "compile": {
@@ -3279,6 +3292,27 @@
         "snappier.nuspec"
       ]
     },
+    "Stateless/5.20.0": {
+      "sha512": "f3/9Bbr+NcepybGXy/CDY5rJRdpdjoixDQRK811VZXGtkoCCzMT4lCraRuur+cS17TZ7GdUNoY2qgA6uJV45eg==",
+      "type": "package",
+      "path": "stateless/5.20.0",
+      "files": [
+        ".nupkg.metadata",
+        ".signature.p7s",
+        "README.md",
+        "Stateless.png",
+        "lib/net462/Stateless.dll",
+        "lib/net462/Stateless.xml",
+        "lib/net8.0/Stateless.dll",
+        "lib/net8.0/Stateless.xml",
+        "lib/net9.0/Stateless.dll",
+        "lib/net9.0/Stateless.xml",
+        "lib/netstandard2.0/Stateless.dll",
+        "lib/netstandard2.0/Stateless.xml",
+        "stateless.5.20.0.nupkg.sha512",
+        "stateless.nuspec"
+      ]
+    },
     "System.Diagnostics.DiagnosticSource/9.0.11": {
       "sha512": "/QzMFklOm8Ak//YB0I2kR+ByxUndT63ucrRWQm0xZsuLExJWrVDeGKtYZDuBackd9dThbwMdOotIEc4c4KwJiw==",
       "type": "package",
@@ -3613,7 +3647,8 @@
       "Elsa >= 3.5.3",
       "Elsa.Workflows.Runtime >= 3.5.3",
       "Microsoft.Extensions.Configuration.Abstractions >= 9.0.11",
-      "Microsoft.Extensions.Hosting.Abstractions >= 9.0.11"
+      "Microsoft.Extensions.Hosting.Abstractions >= 9.0.11",
+      "Stateless >= 5.20.0"
     ]
   },
   "packageFolders": {
@@ -3674,6 +3709,10 @@
           "Microsoft.Extensions.Hosting.Abstractions": {
             "target": "Package",
             "version": "[9.0.11, )"
+          },
+          "Stateless": {
+            "target": "Package",
+            "version": "[5.20.0, )"
           }
         },
         "imports": [

@@ -11,7 +11,8 @@
           "Elsa": "3.5.3",
           "Elsa.Workflows.Runtime": "3.5.3",
           "Microsoft.Extensions.Configuration.Abstractions": "9.0.11",
-          "Microsoft.Extensions.Hosting.Abstractions": "9.0.11"
+          "Microsoft.Extensions.Hosting.Abstractions": "9.0.11",
+          "Stateless": "5.20.0"
         },
         "runtime": {
           "ElsaStateMachine.Core.dll": {}
@@ -1050,6 +1051,14 @@
           }
         }
       },
+      "Stateless/5.20.0": {
+        "runtime": {
+          "lib/net8.0/Stateless.dll": {
+            "assemblyVersion": "4.0.0.0",
+            "fileVersion": "5.20.0.0"
+          }
+        }
+      },
       "System.Diagnostics.DiagnosticSource/9.0.11": {
         "runtime": {
           "lib/net8.0/System.Diagnostics.DiagnosticSource.dll": {
@@ -1646,6 +1655,13 @@
       "sha512": "sha512-aLJu7Q0mVk0e9QwjJLEh70tXQ0Url8fHITrHXwqF+eq7N20jGMOhkmTXUUjpPim+rCm0I4fARcVBRzJPSipN+w==",
       "path": "snappier/1.1.6",
       "hashPath": "snappier.1.1.6.nupkg.sha512"
+    },
+    "Stateless/5.20.0": {
+      "type": "package",
+      "serviceable": true,
+      "sha512": "sha512-f3/9Bbr+NcepybGXy/CDY5rJRdpdjoixDQRK811VZXGtkoCCzMT4lCraRuur+cS17TZ7GdUNoY2qgA6uJV45eg==",
+      "path": "stateless/5.20.0",
+      "hashPath": "stateless.5.20.0.nupkg.sha512"
     },
     "System.Diagnostics.DiagnosticSource/9.0.11": {
       "type": "package",

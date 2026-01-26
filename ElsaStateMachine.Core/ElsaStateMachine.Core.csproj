@@ -12,6 +12,10 @@
     <PackageReference Include="Elsa.Workflows.Runtime" Version="3.5.3" />
     <PackageReference Include="Microsoft.Extensions.Hosting.Abstractions" Version="9.0.11" />
     <PackageReference Include="Microsoft.Extensions.Configuration.Abstractions" Version="9.0.11" />
+    <PackageReference Include="Stateless" Version="5.20.0" />
+    <!-- OpenTelemetry -->
+    <PackageReference Include="OpenTelemetry" Version="1.9.0" />
+    <PackageReference Include="OpenTelemetry.Api" Version="1.9.0" />
   </ItemGroup>
 
 </Project>
