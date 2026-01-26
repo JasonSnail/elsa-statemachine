@@ -51,6 +51,14 @@
             "Elsa.Workflows.Runtime": {
               "target": "Package",
               "version": "[3.5.3, )"
+            },
+            "Microsoft.Extensions.Configuration.Abstractions": {
+              "target": "Package",
+              "version": "[9.0.11, )"
+            },
+            "Microsoft.Extensions.Hosting.Abstractions": {
+              "target": "Package",
+              "version": "[9.0.11, )"
             }
           },
           "imports": [
@@ -75,6 +83,9 @@
             }
           ],
           "frameworkReferences": {
+            "Microsoft.AspNetCore.App": {
+              "privateAssets": "none"
+            },
             "Microsoft.NETCore.App": {
               "privateAssets": "all"
             }
@@ -91,6 +102,102 @@
         "projectPath": "/Users/jayceonchang/VibeCode/elsa-statemachine/ElsaStateMachine.Host/ElsaStateMachine.Host.vbproj",
         "packagesPath": "/Users/jayceonchang/.nuget/packages/",
         "outputPath": "/Users/jayceonchang/VibeCode/elsa-statemachine/ElsaStateMachine.Host/obj/",
+        "projectStyle": "PackageReference",
+        "configFilePaths": [
+          "/Users/jayceonchang/.nuget/NuGet/NuGet.Config"
+        ],
+        "originalTargetFrameworks": [
+          "net8.0"
+        ],
+        "sources": {
+          "https://api.nuget.org/v3/index.json": {}
+        },
+        "frameworks": {
+          "net8.0": {
+            "targetAlias": "net8.0",
+            "projectReferences": {
+              "/Users/jayceonchang/VibeCode/elsa-statemachine/ElsaStateMachine.Core/ElsaStateMachine.Core.csproj": {
+                "projectPath": "/Users/jayceonchang/VibeCode/elsa-statemachine/ElsaStateMachine.Core/ElsaStateMachine.Core.csproj"
+              },
+              "/Users/jayceonchang/VibeCode/elsa-statemachine/ElsaStateMachine.Server/ElsaStateMachine.Server.csproj": {
+                "projectPath": "/Users/jayceonchang/VibeCode/elsa-statemachine/ElsaStateMachine.Server/ElsaStateMachine.Server.csproj"
+              },
+              "/Users/jayceonchang/VibeCode/elsa-statemachine/ElsaStateMachine.Workflows/ElsaStateMachine.Workflows.csproj": {
+                "projectPath": "/Users/jayceonchang/VibeCode/elsa-statemachine/ElsaStateMachine.Workflows/ElsaStateMachine.Workflows.csproj"
+              }
+            }
+          }
+        },
+        "warningProperties": {
+          "warnAsError": [
+            "NU1605"
+          ]
+        },
+        "restoreAuditProperties": {
+          "enableAudit": "true",
+          "auditLevel": "low",
+          "auditMode": "direct"
+        },
+        "SdkAnalysisLevel": "10.0.100"
+      },
+      "frameworks": {
+        "net8.0": {
+          "targetAlias": "net8.0",
+          "dependencies": {
+            "Microsoft.AspNetCore.OpenApi": {
+              "target": "Package",
+              "version": "[8.0.0, )"
+            },
+            "Swashbuckle.AspNetCore": {
+              "target": "Package",
+              "version": "[6.5.0, )"
+            }
+          },
+          "imports": [
+            "net461",
+            "net462",
+            "net47",
+            "net471",
+            "net472",
+            "net48",
+            "net481"
+          ],
+          "assetTargetFallback": true,
+          "warn": true,
+          "downloadDependencies": [
+            {
+              "name": "Microsoft.AspNetCore.App.Ref",
+              "version": "[8.0.22, 8.0.22]"
+            },
+            {
+              "name": "Microsoft.NETCore.App.Host.osx-x64",
+              "version": "[8.0.22, 8.0.22]"
+            },
+            {
+              "name": "Microsoft.NETCore.App.Ref",
+              "version": "[8.0.22, 8.0.22]"
+            }
+          ],
+          "frameworkReferences": {
+            "Microsoft.AspNetCore.App": {
+              "privateAssets": "none"
+            },
+            "Microsoft.NETCore.App": {
+              "privateAssets": "all"
+            }
+          },
+          "runtimeIdentifierGraphPath": "/usr/local/share/dotnet/sdk/10.0.101/PortableRuntimeIdentifierGraph.json"
+        }
+      }
+    },
+    "/Users/jayceonchang/VibeCode/elsa-statemachine/ElsaStateMachine.Server/ElsaStateMachine.Server.csproj": {
+      "version": "1.0.0",
+      "restore": {
+        "projectUniqueName": "/Users/jayceonchang/VibeCode/elsa-statemachine/ElsaStateMachine.Server/ElsaStateMachine.Server.csproj",
+        "projectName": "ElsaStateMachine.Server",
+        "projectPath": "/Users/jayceonchang/VibeCode/elsa-statemachine/ElsaStateMachine.Server/ElsaStateMachine.Server.csproj",
+        "packagesPath": "/Users/jayceonchang/.nuget/packages/",
+        "outputPath": "/Users/jayceonchang/VibeCode/elsa-statemachine/ElsaStateMachine.Server/obj/",
         "projectStyle": "PackageReference",
         "configFilePaths": [
           "/Users/jayceonchang/.nuget/NuGet/NuGet.Config"
@@ -142,13 +249,13 @@
               "target": "Package",
               "version": "[3.5.3, )"
             },
-            "Microsoft.Extensions.Hosting": {
+            "Elsa.Identity": {
               "target": "Package",
-              "version": "[10.0.2, )"
+              "version": "[3.5.3, )"
             },
-            "Microsoft.Extensions.Logging.Console": {
+            "Elsa.Workflows.Api": {
               "target": "Package",
-              "version": "[10.0.2, )"
+              "version": "[3.5.3, )"
             }
           },
           "imports": [
@@ -168,15 +275,14 @@
               "version": "[8.0.22, 8.0.22]"
             },
             {
-              "name": "Microsoft.NETCore.App.Host.osx-x64",
-              "version": "[8.0.22, 8.0.22]"
-            },
-            {
               "name": "Microsoft.NETCore.App.Ref",
               "version": "[8.0.22, 8.0.22]"
             }
           ],
           "frameworkReferences": {
+            "Microsoft.AspNetCore.App": {
+              "privateAssets": "none"
+            },
             "Microsoft.NETCore.App": {
               "privateAssets": "all"
             }

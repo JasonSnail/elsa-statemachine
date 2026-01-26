@@ -11,6 +11,7 @@
           "ElsaStateMachine.Core": "1.0.0",
           "ElsaStateMachine.Workflows": "1.0.0",
           "Microsoft.NET.Test.Sdk": "17.14.1",
+          "Moq": "4.20.72",
           "xunit": "2.9.3"
         },
         "runtime": {
@@ -22,6 +23,14 @@
           "lib/netstandard2.0/Antlr4.Runtime.Standard.dll": {
             "assemblyVersion": "4.13.1.0",
             "fileVersion": "0.0.0.0"
+          }
+        }
+      },
+      "Castle.Core/5.1.1": {
+        "runtime": {
+          "lib/net6.0/Castle.Core.dll": {
+            "assemblyVersion": "5.0.0.0",
+            "fileVersion": "5.1.1.0"
           }
         }
       },
@@ -1443,6 +1452,17 @@
           }
         }
       },
+      "Moq/4.20.72": {
+        "dependencies": {
+          "Castle.Core": "5.1.1"
+        },
+        "runtime": {
+          "lib/net6.0/Moq.dll": {
+            "assemblyVersion": "4.20.72.0",
+            "fileVersion": "4.20.72.0"
+          }
+        }
+      },
       "Namotion.Reflection/3.4.2": {
         "runtime": {
           "lib/net8.0/Namotion.Reflection.dll": {
@@ -1782,7 +1802,9 @@
       "ElsaStateMachine.Core/1.0.0": {
         "dependencies": {
           "Elsa": "3.5.3",
-          "Elsa.Workflows.Runtime": "3.5.3"
+          "Elsa.Workflows.Runtime": "3.5.3",
+          "Microsoft.Extensions.Configuration.Abstractions": "9.0.11",
+          "Microsoft.Extensions.Hosting.Abstractions": "9.0.11"
         },
         "runtime": {
           "ElsaStateMachine.Core.dll": {
@@ -1819,6 +1841,13 @@
       "sha512": "sha512-Da5+i4kFHUseJRZGcBG5fmZGpA/Ns180ibrQMxgZzjpQOnENVvSL5gi5HZ8Ncz8/AR2WsKbOg2lMBzjz0HUQcA==",
       "path": "antlr4.runtime.standard/4.13.1",
       "hashPath": "antlr4.runtime.standard.4.13.1.nupkg.sha512"
+    },
+    "Castle.Core/5.1.1": {
+      "type": "package",
+      "serviceable": true,
+      "sha512": "sha512-rpYtIczkzGpf+EkZgDr9CClTdemhsrwA/W5hMoPjLkRFnXzH44zDLoovXeKtmxb1ykXK9aJVODSpiJml8CTw2g==",
+      "path": "castle.core/5.1.1",
+      "hashPath": "castle.core.5.1.1.nupkg.sha512"
     },
     "Cronos/0.11.0": {
       "type": "package",
@@ -2260,6 +2289,13 @@
       "sha512": "sha512-d78LPzGKkJwsJXAQwsbJJ7LE7D1wB+rAyhHHAaODF+RDSQ0NgMjDFkSA1Djw18VrxO76GlKAjRUhl+H8NL8Z+Q==",
       "path": "microsoft.testplatform.testhost/17.14.1",
       "hashPath": "microsoft.testplatform.testhost.17.14.1.nupkg.sha512"
+    },
+    "Moq/4.20.72": {
+      "type": "package",
+      "serviceable": true,
+      "sha512": "sha512-EA55cjyNn8eTNWrgrdZJH5QLFp2L43oxl1tlkoYUKIE9pRwL784OWiTXeCV5ApS+AMYEAlt7Fo03A2XfouvHmQ==",
+      "path": "moq/4.20.72",
+      "hashPath": "moq.4.20.72.nupkg.sha512"
     },
     "Namotion.Reflection/3.4.2": {
       "type": "package",

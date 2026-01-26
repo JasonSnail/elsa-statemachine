@@ -1,0 +1,24 @@
+services:
+  elsa-studio:
+    image: ghcr.io/elsa-workflows/elsa-studio-v3:latest
+    container_name: elsa-studio
+    ports:
+      - "5001:80"
+    environment:
+      - ELSA__SERVER__BASEADDRESS=http://localhost:5000/elsa/api
+    depends_on:
+      - elsa-web-host
+
+  elsa-web-host:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: elsa-web-host
+    environment:
+      - ASPNETCORE_ENVIRONMENT=Development
+      - ASPNETCORE_URLS=http://+:5000
+    ports:
+      - "5000:5000"
+    volumes:
+      - ./ElsaStateMachine.Host/configs:/app/configs
+      - ./ElsaStateMachine.Host/gem_config.json:/app/gem_config.json

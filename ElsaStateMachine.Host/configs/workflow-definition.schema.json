@@ -1,0 +1,711 @@
+{
+    "$schema": "http://json-schema.org/draft-07/schema#",
+    "$id": "https://elsa-statemachine/workflow-definition.schema.json",
+    "title": "Workflow Definition Schema",
+    "description": "SEMI E9/E87/E40 相容的工作流程定義格式",
+    "type": "object",
+    "required": [
+        "WorkflowId"
+    ],
+    "properties": {
+        "$schema": {
+            "type": "string",
+            "description": "JSON Schema 參考路徑"
+        },
+        "WorkflowId": {
+            "type": "string",
+            "description": "唯一的工作流程識別碼",
+            "pattern": "^[A-Za-z][A-Za-z0-9_-]*$",
+            "examples": [
+                "EquipmentStateMachine",
+                "FoupWorkflow",
+                "LotWorkflow"
+            ]
+        },
+        "Type": {
+            "type": "string",
+            "enum": [
+                "PerInstance",
+                "Singleton"
+            ],
+            "default": "PerInstance",
+            "description": "工作流程類型：PerInstance (每個 Carrier/Lot 一個實例) 或 Singleton (設備級別單例)"
+        },
+        "SEMI_Standard": {
+            "type": "string",
+            "enum": [
+                "E9",
+                "E87",
+                "E40",
+                "E90",
+                "E94",
+                "E116",
+                "E157"
+            ],
+            "description": "對應的 SEMI 標準"
+        },
+        "CorrelationKey": {
+            "type": "string",
+            "description": "關聯鍵用於工作流程實例識別（如 CarrierID, LotID）",
+            "examples": [
+                "CarrierID",
+                "LotID",
+                "WaferID",
+                "EquipmentId"
+            ]
+        },
+        "Version": {
+            "type": "string",
+            "pattern": "^\\d+\\.\\d+\\.\\d+$",
+            "description": "工作流程版本號 (Semantic Versioning)",
+            "examples": [
+                "1.0.0",
+                "2.1.0"
+            ]
+        },
+        "Metadata": {
+            "type": "object",
+            "description": "自定義元數據",
+            "properties": {
+                "Author": {
+                    "type": "string",
+                    "description": "作者"
+                },
+                "Description": {
+                    "type": "string",
+                    "description": "工作流程描述"
+                },
+                "Tags": {
+                    "type": "array",
+                    "items": {
+                        "type": "string"
+                    },
+                    "description": "標籤"
+                },
+                "CreatedAt": {
+                    "type": "string",
+                    "format": "date-time"
+                },
+                "ModifiedAt": {
+                    "type": "string",
+                    "format": "date-time"
+                }
+            }
+        },
+        "Nodes": {
+            "type": "array",
+            "description": "Flowchart 模式下的節點定義",
+            "items": {
+                "$ref": "#/definitions/Node"
+            }
+        },
+        "Edges": {
+            "type": "array",
+            "description": "節點之間的連接定義",
+            "items": {
+                "$ref": "#/definitions/Edge"
+            }
+        },
+        "States": {
+            "type": "array",
+            "description": "StateMachine 模式下的狀態定義",
+            "items": {
+                "$ref": "#/definitions/State"
+            }
+        },
+        "Transitions": {
+            "type": "array",
+            "description": "狀態轉換定義",
+            "items": {
+                "$ref": "#/definitions/Transition"
+            }
+        },
+        "Variables": {
+            "type": "object",
+            "description": "工作流程變數定義",
+            "additionalProperties": {
+                "$ref": "#/definitions/Variable"
+            }
+        }
+    },
+    "oneOf": [
+        {
+            "required": [
+                "Nodes"
+            ]
+        },
+        {
+            "required": [
+                "States"
+            ]
+        }
+    ],
+    "definitions": {
+        "Variable": {
+            "type": "object",
+            "description": "工作流程變數",
+            "properties": {
+                "Type": {
+                    "type": "string",
+                    "enum": [
+                        "String",
+                        "Int32",
+                        "Boolean",
+                        "DateTime",
+                        "Object"
+                    ],
+                    "default": "String"
+                },
+                "DefaultValue": {
+                    "description": "預設值"
+                },
+                "Description": {
+                    "type": "string"
+                }
+            }
+        },
+        "Node": {
+            "type": "object",
+            "description": "工作流程節點",
+            "required": [
+                "Id",
+                "Type"
+            ],
+            "properties": {
+                "Id": {
+                    "type": "string",
+                    "description": "節點唯一識別碼",
+                    "pattern": "^[A-Za-z][A-Za-z0-9_-]*$"
+                },
+                "Type": {
+                    "type": "string",
+                    "description": "Activity 類型",
+                    "enum": [
+                        "Sequence",
+                        "WriteLine",
+                        "UpdateSemiState",
+                        "WaitGemEvent",
+                        "DispatchWorkflow",
+                        "Inline",
+                        "Flowchart",
+                        "ForEach",
+                        "If",
+                        "Switch",
+                        "Parallel",
+                        "Delay"
+                    ]
+                },
+                "Name": {
+                    "type": "string",
+                    "description": "節點顯示名稱"
+                },
+                "Description": {
+                    "type": "string",
+                    "description": "節點描述"
+                },
+                "Props": {
+                    "$ref": "#/definitions/ActivityProps"
+                },
+                "Activities": {
+                    "type": "array",
+                    "description": "容器類型（Sequence）的子 Activity",
+                    "items": {
+                        "$ref": "#/definitions/Activity"
+                    }
+                }
+            },
+            "allOf": [
+                {
+                    "if": {
+                        "properties": {
+                            "Type": {
+                                "const": "UpdateSemiState"
+                            }
+                        }
+                    },
+                    "then": {
+                        "properties": {
+                            "Props": {
+                                "$ref": "#/definitions/UpdateSemiStateProps"
+                            }
+                        }
+                    }
+                },
+                {
+                    "if": {
+                        "properties": {
+                            "Type": {
+                                "const": "WaitGemEvent"
+                            }
+                        }
+                    },
+                    "then": {
+                        "properties": {
+                            "Props": {
+                                "$ref": "#/definitions/WaitGemEventProps"
+                            }
+                        }
+                    }
+                },
+                {
+                    "if": {
+                        "properties": {
+                            "Type": {
+                                "const": "DispatchWorkflow"
+                            }
+                        }
+                    },
+                    "then": {
+                        "properties": {
+                            "Props": {
+                                "$ref": "#/definitions/DispatchWorkflowProps"
+                            }
+                        }
+                    }
+                },
+                {
+                    "if": {
+                        "properties": {
+                            "Type": {
+                                "const": "WriteLine"
+                            }
+                        }
+                    },
+                    "then": {
+                        "properties": {
+                            "Props": {
+                                "$ref": "#/definitions/WriteLineProps"
+                            }
+                        }
+                    }
+                }
+            ]
+        },
+        "Activity": {
+            "type": "object",
+            "description": "Activity 定義",
+            "required": [
+                "Type"
+            ],
+            "properties": {
+                "Type": {
+                    "type": "string",
+                    "description": "Activity 類型",
+                    "enum": [
+                        "WriteLine",
+                        "UpdateSemiState",
+                        "WaitGemEvent",
+                        "DispatchWorkflow",
+                        "Inline",
+                        "Delay",
+                        "SetVariable"
+                    ]
+                },
+                "Props": {
+                    "$ref": "#/definitions/ActivityProps"
+                }
+            },
+            "allOf": [
+                {
+                    "if": {
+                        "properties": {
+                            "Type": {
+                                "const": "UpdateSemiState"
+                            }
+                        }
+                    },
+                    "then": {
+                        "properties": {
+                            "Props": {
+                                "$ref": "#/definitions/UpdateSemiStateProps"
+                            }
+                        }
+                    }
+                },
+                {
+                    "if": {
+                        "properties": {
+                            "Type": {
+                                "const": "WaitGemEvent"
+                            }
+                        }
+                    },
+                    "then": {
+                        "properties": {
+                            "Props": {
+                                "$ref": "#/definitions/WaitGemEventProps"
+                            }
+                        }
+                    }
+                },
+                {
+                    "if": {
+                        "properties": {
+                            "Type": {
+                                "const": "DispatchWorkflow"
+                            }
+                        }
+                    },
+                    "then": {
+                        "properties": {
+                            "Props": {
+                                "$ref": "#/definitions/DispatchWorkflowProps"
+                            }
+                        }
+                    }
+                },
+                {
+                    "if": {
+                        "properties": {
+                            "Type": {
+                                "const": "WriteLine"
+                            }
+                        }
+                    },
+                    "then": {
+                        "properties": {
+                            "Props": {
+                                "$ref": "#/definitions/WriteLineProps"
+                            }
+                        }
+                    }
+                }
+            ]
+        },
+        "ActivityProps": {
+            "type": "object",
+            "description": "Activity 通用屬性",
+            "additionalProperties": true
+        },
+        "WriteLineProps": {
+            "type": "object",
+            "description": "WriteLine Activity 屬性",
+            "required": [
+                "Text"
+            ],
+            "properties": {
+                "Text": {
+                    "type": "string",
+                    "description": "要輸出的文字內容，支援字串插值 ${variable}",
+                    "examples": [
+                        "[E87] Carrier ${CarrierID} loaded",
+                        "Process started"
+                    ]
+                }
+            }
+        },
+        "UpdateSemiStateProps": {
+            "type": "object",
+            "description": "UpdateSemiState Activity 屬性",
+            "required": [
+                "EntityType",
+                "State"
+            ],
+            "properties": {
+                "EntityType": {
+                    "type": "string",
+                    "enum": [
+                        "Equipment",
+                        "Carrier",
+                        "Lot",
+                        "Wafer",
+                        "Job",
+                        "Recipe"
+                    ],
+                    "description": "SEMI 實體類型"
+                },
+                "EntityId": {
+                    "type": "string",
+                    "description": "實體 ID，支援變數引用 ${variable}",
+                    "examples": [
+                        "EQ-001",
+                        "${CarrierID}",
+                        "${LotID}"
+                    ]
+                },
+                "State": {
+                    "type": "string",
+                    "description": "目標狀態",
+                    "examples": [
+                        "IDLE",
+                        "EXECUTING",
+                        "ALARM",
+                        "ReadyToLoad",
+                        "InService"
+                    ]
+                },
+                "TriggeredBy": {
+                    "type": "string",
+                    "description": "觸發來源，用於審計追蹤",
+                    "examples": [
+                        "CEID:1001",
+                        "Manual",
+                        "Timer"
+                    ]
+                },
+                "ValidateTransition": {
+                    "type": "boolean",
+                    "default": true,
+                    "description": "是否驗證狀態轉換的合法性"
+                }
+            }
+        },
+        "WaitGemEventProps": {
+            "type": "object",
+            "description": "WaitGemEvent Activity 屬性",
+            "required": [
+                "Signal"
+            ],
+            "properties": {
+                "Signal": {
+                    "type": "string",
+                    "description": "等待的 GEM 信號名稱",
+                    "examples": [
+                        "LOAD_REQUEST",
+                        "BIND",
+                        "JOB_START",
+                        "JOB_COMPLETE",
+                        "ALARM_SET"
+                    ]
+                },
+                "CorrelationId": {
+                    "type": "string",
+                    "description": "關聯 ID，用於多實例工作流程識別",
+                    "examples": [
+                        "${CarrierID}",
+                        "${LotID}"
+                    ]
+                },
+                "Timeout": {
+                    "type": "integer",
+                    "minimum": 0,
+                    "description": "等待超時時間（秒），0 表示無限等待"
+                },
+                "TimeoutAction": {
+                    "type": "string",
+                    "enum": [
+                        "Continue",
+                        "Abort",
+                        "Retry"
+                    ],
+                    "default": "Continue",
+                    "description": "超時後的動作"
+                }
+            }
+        },
+        "DispatchWorkflowProps": {
+            "type": "object",
+            "description": "DispatchWorkflow Activity 屬性",
+            "required": [
+                "WorkflowDefinitionId"
+            ],
+            "properties": {
+                "WorkflowDefinitionId": {
+                    "type": "string",
+                    "description": "要分派的子工作流程 ID",
+                    "examples": [
+                        "LotWorkflow",
+                        "WaferWorkflow"
+                    ]
+                },
+                "Input": {
+                    "type": "object",
+                    "description": "傳遞給子工作流程的輸入參數",
+                    "additionalProperties": true
+                },
+                "WaitForCompletion": {
+                    "type": "boolean",
+                    "default": false,
+                    "description": "是否等待子工作流程完成"
+                },
+                "CorrelationId": {
+                    "type": "string",
+                    "description": "子工作流程的關聯 ID"
+                }
+            }
+        },
+        "Edge": {
+            "type": "object",
+            "description": "節點連接",
+            "required": [
+                "From",
+                "To"
+            ],
+            "properties": {
+                "From": {
+                    "type": "string",
+                    "description": "來源節點 ID"
+                },
+                "To": {
+                    "type": "string",
+                    "description": "目標節點 ID"
+                },
+                "Condition": {
+                    "type": "string",
+                    "description": "條件表達式（JavaScript）",
+                    "examples": [
+                        "state === 'IDLE'",
+                        "carrierCount > 0"
+                    ]
+                },
+                "Label": {
+                    "type": "string",
+                    "description": "連接線標籤（用於視覺化）"
+                },
+                "Priority": {
+                    "type": "integer",
+                    "minimum": 0,
+                    "default": 0,
+                    "description": "當有多個條件成立時，優先級較高的先執行"
+                }
+            }
+        },
+        "State": {
+            "type": "object",
+            "description": "狀態機狀態",
+            "required": [
+                "Name"
+            ],
+            "properties": {
+                "Name": {
+                    "type": "string",
+                    "description": "狀態名稱",
+                    "examples": [
+                        "IDLE",
+                        "EXECUTING",
+                        "ALARM",
+                        "OFFLINE",
+                        "ATTEMPT_ONLINE"
+                    ]
+                },
+                "DisplayName": {
+                    "type": "string",
+                    "description": "狀態顯示名稱"
+                },
+                "Description": {
+                    "type": "string",
+                    "description": "狀態描述"
+                },
+                "IsInitial": {
+                    "type": "boolean",
+                    "default": false,
+                    "description": "是否為初始狀態"
+                },
+                "IsFinal": {
+                    "type": "boolean",
+                    "default": false,
+                    "description": "是否為結束狀態"
+                },
+                "Color": {
+                    "type": "string",
+                    "pattern": "^#[0-9A-Fa-f]{6}$",
+                    "description": "狀態顏色（用於視覺化）",
+                    "examples": [
+                        "#28a745",
+                        "#dc3545",
+                        "#ffc107"
+                    ]
+                },
+                "OnEntry": {
+                    "type": "array",
+                    "description": "進入狀態時執行的 Activities",
+                    "items": {
+                        "$ref": "#/definitions/Activity"
+                    }
+                },
+                "OnExit": {
+                    "type": "array",
+                    "description": "離開狀態時執行的 Activities",
+                    "items": {
+                        "$ref": "#/definitions/Activity"
+                    }
+                },
+                "AllowedTransitions": {
+                    "type": "array",
+                    "description": "允許轉換到的狀態列表",
+                    "items": {
+                        "type": "string"
+                    }
+                }
+            }
+        },
+        "Transition": {
+            "type": "object",
+            "description": "狀態轉換",
+            "required": [
+                "From",
+                "To"
+            ],
+            "properties": {
+                "From": {
+                    "type": "string",
+                    "description": "來源狀態（使用 '*' 表示任意狀態）"
+                },
+                "To": {
+                    "type": "string",
+                    "description": "目標狀態"
+                },
+                "Trigger": {
+                    "$ref": "#/definitions/Trigger",
+                    "description": "觸發條件"
+                },
+                "Guard": {
+                    "type": "string",
+                    "description": "守衛條件（JavaScript 表達式），為 true 時才允許轉換"
+                },
+                "OnTransition": {
+                    "type": "array",
+                    "description": "轉換過程中執行的 Activities",
+                    "items": {
+                        "$ref": "#/definitions/Activity"
+                    }
+                }
+            }
+        },
+        "Trigger": {
+            "type": "object",
+            "description": "轉換觸發器",
+            "required": [
+                "Type",
+                "Name"
+            ],
+            "properties": {
+                "Type": {
+                    "type": "string",
+                    "enum": [
+                        "Signal",
+                        "Timer",
+                        "Condition",
+                        "Timeout",
+                        "Manual"
+                    ],
+                    "description": "觸發器類型"
+                },
+                "Name": {
+                    "type": "string",
+                    "description": "信號名稱或計時器名稱",
+                    "examples": [
+                        "INIT_COMPLETE",
+                        "JOB_START",
+                        "ALARM_SET",
+                        "ALARM_CLEAR"
+                    ]
+                },
+                "Interval": {
+                    "type": "string",
+                    "description": "Timer 類型的觸發間隔 (ISO 8601 Duration)",
+                    "pattern": "^P(?:\\d+Y)?(?:\\d+M)?(?:\\d+D)?(?:T(?:\\d+H)?(?:\\d+M)?(?:\\d+S)?)?$",
+                    "examples": [
+                        "PT30S",
+                        "PT1M",
+                        "PT1H"
+                    ]
+                },
+                "Expression": {
+                    "type": "string",
+                    "description": "Condition 類型的條件表達式"
+                }
+            }
+        }
+    }
+}

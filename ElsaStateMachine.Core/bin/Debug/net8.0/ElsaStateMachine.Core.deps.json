@@ -9,7 +9,9 @@
       "ElsaStateMachine.Core/1.0.0": {
         "dependencies": {
           "Elsa": "3.5.3",
-          "Elsa.Workflows.Runtime": "3.5.3"
+          "Elsa.Workflows.Runtime": "3.5.3",
+          "Microsoft.Extensions.Configuration.Abstractions": "9.0.11",
+          "Microsoft.Extensions.Hosting.Abstractions": "9.0.11"
         },
         "runtime": {
           "ElsaStateMachine.Core.dll": {}

@@ -1,0 +1,10 @@
+/Users/jayceonchang/VibeCode/elsa-statemachine/ElsaStateMachine.Studio/obj/Debug/net10.0/EmbeddedAttribute.cs
+/Users/jayceonchang/VibeCode/elsa-statemachine/ElsaStateMachine.Studio/obj/Debug/net10.0/ValidatableTypeAttribute.cs
+/Users/jayceonchang/VibeCode/elsa-statemachine/ElsaStateMachine.Studio/obj/Debug/net10.0/ElsaStateMachine.Studio.csproj.AssemblyReference.cache
+/Users/jayceonchang/VibeCode/elsa-statemachine/ElsaStateMachine.Studio/obj/Debug/net10.0/rpswa.dswa.cache.json
+/Users/jayceonchang/VibeCode/elsa-statemachine/ElsaStateMachine.Studio/obj/Debug/net10.0/ElsaStateMachine.Studio.GeneratedMSBuildEditorConfig.editorconfig
+/Users/jayceonchang/VibeCode/elsa-statemachine/ElsaStateMachine.Studio/obj/Debug/net10.0/ElsaStateMachine.Studio.AssemblyInfoInputs.cache
+/Users/jayceonchang/VibeCode/elsa-statemachine/ElsaStateMachine.Studio/obj/Debug/net10.0/ElsaStateMachine.Studio.AssemblyInfo.cs
+/Users/jayceonchang/VibeCode/elsa-statemachine/ElsaStateMachine.Studio/obj/Debug/net10.0/ElsaStateMachine.Studio.csproj.CoreCompileInputs.cache
+/Users/jayceonchang/VibeCode/elsa-statemachine/ElsaStateMachine.Studio/obj/Debug/net10.0/ElsaStateMachine.Studio.MvcApplicationPartsAssemblyInfo.cache
+/Users/jayceonchang/VibeCode/elsa-statemachine/ElsaStateMachine.Studio/obj/Debug/net10.0/ElsaStateMachine.Studio.sourcelink.json

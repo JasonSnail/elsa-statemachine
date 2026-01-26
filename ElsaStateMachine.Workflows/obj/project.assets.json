@@ -2016,14 +2016,19 @@
         "framework": ".NETCoreApp,Version=v8.0",
         "dependencies": {
           "Elsa": "3.5.3",
-          "Elsa.Workflows.Runtime": "3.5.3"
+          "Elsa.Workflows.Runtime": "3.5.3",
+          "Microsoft.Extensions.Configuration.Abstractions": "9.0.11",
+          "Microsoft.Extensions.Hosting.Abstractions": "9.0.11"
         },
         "compile": {
           "bin/placeholder/ElsaStateMachine.Core.dll": {}
         },
         "runtime": {
           "bin/placeholder/ElsaStateMachine.Core.dll": {}
-        }
+        },
+        "frameworkReferences": [
+          "Microsoft.AspNetCore.App"
+        ]
       }
     }
   },

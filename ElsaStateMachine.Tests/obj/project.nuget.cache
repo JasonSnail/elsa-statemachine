@@ -1,10 +1,11 @@
 {
   "version": 2,
-  "dgSpecHash": "09vkghkhgrU=",
+  "dgSpecHash": "+xDWf7uflbE=",
   "success": true,
   "projectFilePath": "/Users/jayceonchang/VibeCode/elsa-statemachine/ElsaStateMachine.Tests/ElsaStateMachine.Tests.csproj",
   "expectedPackageFiles": [
     "/Users/jayceonchang/.nuget/packages/antlr4.runtime.standard/4.13.1/antlr4.runtime.standard.4.13.1.nupkg.sha512",
+    "/Users/jayceonchang/.nuget/packages/castle.core/5.1.1/castle.core.5.1.1.nupkg.sha512",
     "/Users/jayceonchang/.nuget/packages/coverlet.collector/6.0.4/coverlet.collector.6.0.4.nupkg.sha512",
     "/Users/jayceonchang/.nuget/packages/cronos/0.11.0/cronos.0.11.0.nupkg.sha512",
     "/Users/jayceonchang/.nuget/packages/distributedlock.core/1.0.8/distributedlock.core.1.0.8.nupkg.sha512",
@@ -73,6 +74,7 @@
     "/Users/jayceonchang/.nuget/packages/microsoft.net.test.sdk/17.14.1/microsoft.net.test.sdk.17.14.1.nupkg.sha512",
     "/Users/jayceonchang/.nuget/packages/microsoft.testplatform.objectmodel/17.14.1/microsoft.testplatform.objectmodel.17.14.1.nupkg.sha512",
     "/Users/jayceonchang/.nuget/packages/microsoft.testplatform.testhost/17.14.1/microsoft.testplatform.testhost.17.14.1.nupkg.sha512",
+    "/Users/jayceonchang/.nuget/packages/moq/4.20.72/moq.4.20.72.nupkg.sha512",
     "/Users/jayceonchang/.nuget/packages/namotion.reflection/3.4.2/namotion.reflection.3.4.2.nupkg.sha512",
     "/Users/jayceonchang/.nuget/packages/newtonsoft.json/13.0.3/newtonsoft.json.13.0.3.nupkg.sha512",
     "/Users/jayceonchang/.nuget/packages/njsonschema/11.3.2/njsonschema.11.3.2.nupkg.sha512",
@@ -91,6 +93,7 @@
     "/Users/jayceonchang/.nuget/packages/snappier/1.1.6/snappier.1.1.6.nupkg.sha512",
     "/Users/jayceonchang/.nuget/packages/system.collections.immutable/9.0.0/system.collections.immutable.9.0.0.nupkg.sha512",
     "/Users/jayceonchang/.nuget/packages/system.diagnostics.diagnosticsource/9.0.11/system.diagnostics.diagnosticsource.9.0.11.nupkg.sha512",
+    "/Users/jayceonchang/.nuget/packages/system.diagnostics.eventlog/6.0.0/system.diagnostics.eventlog.6.0.0.nupkg.sha512",
     "/Users/jayceonchang/.nuget/packages/system.identitymodel.tokens.jwt/7.1.2/system.identitymodel.tokens.jwt.7.1.2.nupkg.sha512",
     "/Users/jayceonchang/.nuget/packages/system.io.pipelines/9.0.11/system.io.pipelines.9.0.11.nupkg.sha512",
     "/Users/jayceonchang/.nuget/packages/system.linq.async/6.0.1/system.linq.async.6.0.1.nupkg.sha512",

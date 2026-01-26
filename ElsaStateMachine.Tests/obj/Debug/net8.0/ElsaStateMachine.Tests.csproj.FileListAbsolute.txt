@@ -244,3 +244,5 @@
 /Users/jayceonchang/VibeCode/elsa-statemachine/ElsaStateMachine.Tests/bin/Debug/net8.0/zh-Hant/Microsoft.CodeAnalysis.Scripting.resources.dll
 /Users/jayceonchang/VibeCode/elsa-statemachine/ElsaStateMachine.Tests/bin/Debug/net8.0/ElsaStateMachine.Workflows.dll
 /Users/jayceonchang/VibeCode/elsa-statemachine/ElsaStateMachine.Tests/bin/Debug/net8.0/ElsaStateMachine.Workflows.pdb
+/Users/jayceonchang/VibeCode/elsa-statemachine/ElsaStateMachine.Tests/bin/Debug/net8.0/Castle.Core.dll
+/Users/jayceonchang/VibeCode/elsa-statemachine/ElsaStateMachine.Tests/bin/Debug/net8.0/Moq.dll

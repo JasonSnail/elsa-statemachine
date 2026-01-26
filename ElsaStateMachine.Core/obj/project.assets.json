@@ -3611,7 +3611,9 @@
   "projectFileDependencyGroups": {
     "net8.0": [
       "Elsa >= 3.5.3",
-      "Elsa.Workflows.Runtime >= 3.5.3"
+      "Elsa.Workflows.Runtime >= 3.5.3",
+      "Microsoft.Extensions.Configuration.Abstractions >= 9.0.11",
+      "Microsoft.Extensions.Hosting.Abstractions >= 9.0.11"
     ]
   },
   "packageFolders": {
@@ -3664,6 +3666,14 @@
           "Elsa.Workflows.Runtime": {
             "target": "Package",
             "version": "[3.5.3, )"
+          },
+          "Microsoft.Extensions.Configuration.Abstractions": {
+            "target": "Package",
+            "version": "[9.0.11, )"
+          },
+          "Microsoft.Extensions.Hosting.Abstractions": {
+            "target": "Package",
+            "version": "[9.0.11, )"
           }
         },
         "imports": [
@@ -3688,6 +3698,9 @@
           }
         ],
         "frameworkReferences": {
+          "Microsoft.AspNetCore.App": {
+            "privateAssets": "none"
+          },
           "Microsoft.NETCore.App": {
             "privateAssets": "all"
           }

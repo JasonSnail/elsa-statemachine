@@ -2,6 +2,7 @@ using Elsa.Extensions;
 using Elsa.Workflows;
 using Elsa.Workflows.Attributes;
 using Elsa.Workflows.Models;
+using ElsaStateMachine.Core.Attributes;
 using ElsaStateMachine.Core.Models;
 using ElsaStateMachine.Core.Interfaces;
 using System.Collections.Generic;
@@ -9,6 +10,7 @@ using System.Threading.Tasks;
 
 namespace ElsaStateMachine.Workflows.Activities;
 
+[ActivityDefinition("WaitGemEvent")]
 [Activity("WaitGemEvent", "Gem", "Waits for a specific GEM event signal.", Kind = ActivityKind.Task)]
 public class WaitGemEvent : Activity<object>
 {

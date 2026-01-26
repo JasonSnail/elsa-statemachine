@@ -1,14 +1,19 @@
 Imports ElsaStateMachine.Core.Interfaces
 Imports ElsaStateMachine.Core.Models
+Imports Microsoft.Extensions.DependencyInjection
 Imports System.Threading
 
+''' <summary>
+''' Mock driver for simulating SECS/GEM events.
+''' Uses IServiceScopeFactory to create scopes for Scoped services.
+''' </summary>
 Public Class MockDriver
     Private ReadOnly _decoder As IGemDecoder
-    Private ReadOnly _publisher As ISignalPublisher
+    Private ReadOnly _scopeFactory As IServiceScopeFactory
 
-    Public Sub New(decoder As IGemDecoder, publisher As ISignalPublisher)
+    Public Sub New(decoder As IGemDecoder, scopeFactory As IServiceScopeFactory)
         _decoder = decoder
-        _publisher = publisher
+        _scopeFactory = scopeFactory
     End Sub
 
     ' Helper to send event
@@ -27,14 +32,19 @@ Public Class MockDriver
             .Root = root
         }
 
-        Console.WriteLine($"[MockDriver] Sending Event CEID={ceid} Value={paramValue}")
+        System.Console.WriteLine($"[MockDriver] Sending Event CEID={ceid} Value={paramValue}")
 
         Dim signal = _decoder.Decode(msg)
         If signal IsNot Nothing Then
-            Console.WriteLine($"[MockDriver] Decoded Signal: {signal.EventName} CorrelationID: {signal.CorrelationId}")
-            Await _publisher.PublishSignalAsync(signal.EventName, signal.Data, signal.CorrelationId)
+            System.Console.WriteLine($"[MockDriver] Decoded Signal: {signal.EventName} CorrelationID: {signal.CorrelationId}")
+            
+            ' Create a scope and get scoped ISignalPublisher
+            Using scope = _scopeFactory.CreateScope()
+                Dim publisher = scope.ServiceProvider.GetRequiredService(Of ISignalPublisher)()
+                Await publisher.PublishSignalAsync(signal.EventName, signal.Data, signal.CorrelationId)
+            End Using
         Else
-            Console.WriteLine("[MockDriver] Failed to decode message.")
+            System.Console.WriteLine("[MockDriver] Failed to decode message.")
         End If
     End Function
 

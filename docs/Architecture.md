@@ -23,9 +23,16 @@ The solution `ElsaStateMachine.sln` will consist of the following projects:
     - `Workflows`: `CarrierE87Workflow`, `ProcessJobE40Workflow` (Code-first definitions).
     - `Services`: `ElsaSignalPublisher` (Implements `ISignalPublisher`).
 
-### 2.3. ElsaStateMachine.Host (VB.NET Console Application)
+### 2.3. ElsaStateMachine.Server (C# Class Library) ⭐ NEW
+**Responsibility**: Elsa 配置封裝，解決 VB.NET lambda 語法與 Elsa 擴充方法不相容問題。
+- **Dependencies**: `ElsaStateMachine.Core`, `ElsaStateMachine.Workflows`, `Elsa.*` packages.
+- **Components**:
+    - `ElsaServerConfiguration.cs`: 提供 `AddElsaServer()` 擴充方法。
+- **Key Feature**: 將複雜的 Elsa 配置邏輯封裝在 C# 中，VB.NET 只需一行調用。
+
+### 2.4. ElsaStateMachine.Host (VB.NET Console Application)
 **Responsibility**: The executable entry point, dependency injection root, and hardware/driver simulation.
-- **Dependencies**: `ElsaStateMachine.Core`, `ElsaStateMachine.Workflows`, `Elsa.Server.And.Client`.
+- **Dependencies**: `ElsaStateMachine.Core`, `ElsaStateMachine.Workflows`, `ElsaStateMachine.Server`.
 - **Components**:
     - `Program.vb`: Main entry point, Host Builder configuration.
     - `Drivers`: `MockDriver` (Simulates PLC/equipment signals).

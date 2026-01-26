@@ -1,4 +1,5 @@
 {
+    "$schema": "./workflow-definition.schema.json",
     "WorkflowId": "EquipmentStateMachine",
     "Type": "Singleton",
     "SEMI_Standard": "E9",

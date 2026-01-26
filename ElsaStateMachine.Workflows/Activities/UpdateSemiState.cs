@@ -2,6 +2,7 @@ using Elsa.Extensions;
 using Elsa.Workflows;
 using Elsa.Workflows.Attributes;
 using Elsa.Workflows.Models;
+using ElsaStateMachine.Core.Attributes;
 using ElsaStateMachine.Core.Interfaces;
 using System.Threading.Tasks;
 
@@ -12,6 +13,7 @@ namespace ElsaStateMachine.Workflows.Activities;
 /// Includes state transition validation according to SEMI E9/E87/E40 standards
 /// and audit logging for compliance.
 /// </summary>
+[ActivityDefinition("UpdateSemiState")]
 [Activity("ElsaStateMachine.UpdateSemiState", "Gem", "Updates the semiconductor state with validation.", Kind = ActivityKind.Task)]
 public class UpdateSemiState : Activity
 {
