@@ -28,7 +28,7 @@ public class ProductionScenarioTests
         var waferRepo = new InMemoryWaferRepository();
 
         _carrierService = new CarrierDomainService(carrierRepo, NullLogger<CarrierDomainService>.Instance);
-        _jobService = new JobDomainService(jobRepo, NullLogger<JobDomainService>.Instance);
+        _jobService = new JobDomainService(jobRepo, waferRepo, NullLogger<JobDomainService>.Instance);
         _waferService = new WaferDomainService(waferRepo, NullLogger<WaferDomainService>.Instance);
     }
 
@@ -43,6 +43,7 @@ public class ProductionScenarioTests
         const string cjId = "CJ-001";
         const string pjId = "PJ-001";
         const string recipeId = "RECIPE-ETCH-01";
+        var waferIds = new[] { "W-001", "W-002", "W-003" };
 
         // ===== Phase 1: FOUP Arrival & Bind =====
         await _carrierService.BindCarrierAsync(carrierId);
@@ -54,12 +55,24 @@ public class ProductionScenarioTests
         carrierState = await _carrierService.GetCurrentStateAsync(carrierId);
         Assert.Equal(E87State.NotAccessed, carrierState);
 
+        // ===== Phase 1.5: Create Wafers based on SlotMap =====
+        // In real scenario, this happens after SlotMap verification
+        for (int i = 0; i < waferIds.Length; i++)
+        {
+            await _waferService.CreateOrGetWaferAsync(waferIds[i], carrierId, i + 1);
+        }
+
         // ===== Phase 2: Create Control Job & Process Job =====
         var cj = await _jobService.CreateControlJobAsync(cjId, carrierId);
         Assert.Equal(E94State.Queued, cj.CurrentState);
 
         var pj = await _jobService.CreateProcessJobAsync(pjId, cjId, recipeId);
         Assert.Equal(E40State.Creating, pj.CurrentState);
+        
+        // Assert MaterialList is populated
+        Assert.Equal(3, pj.MaterialList.Count);
+        Assert.Contains("W-001", pj.MaterialList);
+        Assert.Contains("W-003", pj.MaterialList);
 
         // ===== Phase 3: Start Job Execution =====
         // CJ: Queued -> Selected -> Executing
@@ -83,13 +96,12 @@ public class ProductionScenarioTests
         Assert.Equal(E87State.InAccess, carrierState);
 
         // ===== Phase 5: Process Wafers (Slot 1-3) =====
-        var waferIds = new[] { "W-001", "W-002", "W-003" };
         for (int slot = 1; slot <= 3; slot++)
         {
             var waferId = waferIds[slot - 1];
             
-            // Create and track wafer (initial location: FOUP slot)
-            await _waferService.CreateOrGetWaferAsync(waferId, carrierId, slot);
+            // Wafer already created in Phase 1.5
+
             
             // Transfer cycle with location tracking:
             // 1. FOUP -> Robot (TransferIn)

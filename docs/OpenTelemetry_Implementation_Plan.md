@@ -46,13 +46,13 @@
 
 | Task | 狀態 | 完成時間 |
 |------|------|----------|
-| Task 1: 安裝套件 | ⬜ 待開始 | - |
-| Task 2: Tracing Provider | ⬜ 待開始 | - |
-| Task 3: Service Instrumentation | ⬜ 待開始 | - |
-| Task 4: Jaeger Exporter | ⬜ 待開始 | - |
-| Task 5: Metrics Provider | ⬜ 待開始 | - |
-| Task 6: 業務指標 | ⬜ 待開始 | - |
-| Task 7: 文件更新 | ⬜ 待開始 | - |
+| Task 1: 安裝套件 | ✅ 已完成 | 2026-01-27 |
+| Task 2: Tracing Provider | ✅ 已完成 | 2026-01-28 |
+| Task 3: Service Instrumentation | ✅ 已完成 | 2026-01-28 |
+| Task 4: Jaeger Exporter | ✅ 已完成 | 2026-01-28 |
+| Task 5: Metrics Provider | ✅ 已完成 | 2026-01-28 |
+| Task 6: 業務指標 | ✅ 已完成 | 2026-01-28 |
+| Task 7: 文件更新 | ✅ 已完成 | 2026-01-28 |
 
 ---
 
@@ -74,3 +74,33 @@
 <PackageReference Include="OpenTelemetry.Exporter.OpenTelemetryProtocol" Version="1.9.*" />
 <PackageReference Include="OpenTelemetry.Exporter.Prometheus.AspNetCore" Version="1.9.*-*" />
 ```
+
+---
+
+## 使用指南
+
+### 1. 啟動可觀測性後端
+使用 Docker Compose 啟動 Jaeger (Tracing) 與 Prometheus 為未來的擴充。
+
+```bash
+docker-compose up -d
+```
+*   **Jaeger UI**: [http://localhost:16686](http://localhost:16686)
+*   **Prometheus Metrics**: [http://localhost:5005/metrics](http://localhost:5005/metrics) (由應用程式提供)
+
+### 2. 驗證 Tracing
+發送 API 請求（例如 `/api/simulation/load-request/FOUP-999`），然後在 Jaeger UI 搜尋 Service `ElsaStateMachine.Core`。
+您將看到完整的調用鏈：
+*   Workflow Execution
+*   Activity Execution (`CreateControlJob`, `BindCarrier`)
+*   Domain Service Calls (`Carrier.Bind`, `Wafer.Transfer`)
+*   DB Operations (Implicit via EF Core)
+
+### 3. 驗證 Metrics
+訪問 `/metrics`，您將看到以下業務指標：
+*   `elsa_carrier_arrived_total`: 到達 Carrier 總數
+*   `elsa_job_cj_created_total`: 建立 Control Job 總數
+*   `elsa_wafer_transferred_total`: Wafer 轉移次數
+
+### 4. 開發除錯
+Console 也會輸出 Tracing 資訊（因啟用了 `ConsoleExporter`），方便在不啟動 Docker 時進行除錯。

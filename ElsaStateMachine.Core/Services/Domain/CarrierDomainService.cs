@@ -1,7 +1,9 @@
 using ElsaStateMachine.Core.Models.Domain;
 using ElsaStateMachine.Core.Services.Domain.Repositories;
 using ElsaStateMachine.Core.StateMachines.E87_Carrier;
+using ElsaStateMachine.Core.Telemetry;
 using Microsoft.Extensions.Logging;
+using System.Diagnostics;
 
 namespace ElsaStateMachine.Core.Services.Domain;
 
@@ -29,8 +31,14 @@ public class CarrierDomainService
 
     public async Task UpdateStateAsync(string carrierId, E87Trigger trigger, CancellationToken cancellationToken = default)
     {
+        using var activity = TelemetryConstants.ActivitySource.StartActivity("Carrier.UpdateState");
+        activity?.SetTag("carrier.id", carrierId);
+        activity?.SetTag("carrier.trigger", trigger.ToString());
+
         var carrier = await _repository.GetAsync(carrierId, cancellationToken);
         if (carrier == null) throw new KeyNotFoundException($"Carrier {carrierId} not found");
+
+        activity?.SetTag("carrier.state.initial", carrier.CurrentState.ToString());
 
         // 1. Rehydrate State Machine
         var sm = new CarrierStateMachine(carrier.CurrentState);
@@ -40,6 +48,7 @@ public class CarrierDomainService
         if (!sm.CanFire(trigger))
         {
             _logger.LogWarning("Cannot fire {Trigger} on Carrier {CarrierId} (State: {State})", trigger, carrierId, carrier.CurrentState);
+            activity?.SetStatus(ActivityStatusCode.Error, "Invalid State Transition");
             throw new InvalidOperationException($"Cannot fire {trigger} on Carrier {carrierId} in state {carrier.CurrentState}");
         }
 
@@ -53,11 +62,16 @@ public class CarrierDomainService
         _logger.LogInformation("Carrier {CarrierId} transition: {OldState} -> {NewState} via {Trigger}", 
             carrierId, sm.CurrentState, carrier.CurrentState, trigger);
 
+        activity?.SetTag("carrier.state.new", carrier.CurrentState.ToString());
         await _repository.SaveAsync(carrier, cancellationToken);
     }
     
     public async Task SetAccessModeAsync(string carrierId, E87AccessMode mode, CancellationToken cancellationToken = default)
     {
+        using var activity = TelemetryConstants.ActivitySource.StartActivity("Carrier.SetAccessMode");
+        activity?.SetTag("carrier.id", carrierId);
+        activity?.SetTag("carrier.access_mode", mode.ToString());
+
         var carrier = await _repository.GetAsync(carrierId, cancellationToken);
         if (carrier == null) throw new KeyNotFoundException($"Carrier {carrierId} not found");
 
@@ -89,12 +103,16 @@ public class CarrierDomainService
     /// </summary>
     public async Task BindCarrierAsync(string carrierId, CancellationToken cancellationToken = default)
     {
+        using var activity = TelemetryConstants.ActivitySource.StartActivity("Carrier.Bind");
+        activity?.SetTag("carrier.id", carrierId);
+
         var carrier = await _repository.GetAsync(carrierId, cancellationToken);
         if (carrier == null)
         {
             // Auto-create carrier if not exists (Arrival implied)
             carrier = new Carrier { Id = carrierId };
             _logger.LogInformation("Carrier {CarrierId} auto-created for Bind operation", carrierId);
+            activity?.AddEvent(new ActivityEvent("AutoCreatedCarrier"));
         }
 
         var sm = new CarrierStateMachine(carrier.CurrentState);
@@ -116,14 +134,18 @@ public class CarrierDomainService
                 triggersToFire.Add(E87Trigger.Bind);
                 break;
             default:
-                throw new InvalidOperationException($"Cannot Bind Carrier {carrierId} in state {carrier.CurrentState}. Expected: Instantiated, AtPort, or IdVerification.");
+                var ex = new InvalidOperationException($"Cannot Bind Carrier {carrierId} in state {carrier.CurrentState}. Expected: Instantiated, AtPort, or IdVerification.");
+                activity?.SetStatus(ActivityStatusCode.Error, ex.Message);
+                throw ex;
         }
 
         foreach (var trigger in triggersToFire)
         {
             if (!sm.CanFire(trigger))
             {
-                throw new InvalidOperationException($"Cannot fire {trigger} on Carrier {carrierId} in state {sm.CurrentState}");
+                var ex = new InvalidOperationException($"Cannot fire {trigger} on Carrier {carrierId} in state {sm.CurrentState}");
+                activity?.SetStatus(ActivityStatusCode.Error, ex.Message);
+                throw ex;
             }
             sm.Fire(trigger);
         }
@@ -132,6 +154,7 @@ public class CarrierDomainService
         carrier.LastUpdated = DateTime.UtcNow;
 
         _logger.LogInformation("Carrier {CarrierId} bound successfully. New state: {State}", carrierId, carrier.CurrentState);
+        TelemetryConstants.CarrierArrivedCounter.Add(1, new KeyValuePair<string, object?>("carrier.id", carrierId));
         await _repository.SaveAsync(carrier, cancellationToken);
     }
 }

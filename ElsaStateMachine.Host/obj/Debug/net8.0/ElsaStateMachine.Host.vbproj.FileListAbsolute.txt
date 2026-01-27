@@ -245,3 +245,12 @@
 /Users/jayceonchang/VibeCode/elsa-statemachine/ElsaStateMachine.Host/bin/Debug/net8.0/ElsaStateMachine.Server.dll
 /Users/jayceonchang/VibeCode/elsa-statemachine/ElsaStateMachine.Host/bin/Debug/net8.0/ElsaStateMachine.Server.pdb
 /Users/jayceonchang/VibeCode/elsa-statemachine/ElsaStateMachine.Host/bin/Debug/net8.0/Stateless.dll
+/Users/jayceonchang/VibeCode/elsa-statemachine/ElsaStateMachine.Host/bin/Debug/net8.0/OpenTelemetry.dll
+/Users/jayceonchang/VibeCode/elsa-statemachine/ElsaStateMachine.Host/bin/Debug/net8.0/OpenTelemetry.Api.dll
+/Users/jayceonchang/VibeCode/elsa-statemachine/ElsaStateMachine.Host/bin/Debug/net8.0/OpenTelemetry.Api.ProviderBuilderExtensions.dll
+/Users/jayceonchang/VibeCode/elsa-statemachine/ElsaStateMachine.Host/bin/Debug/net8.0/OpenTelemetry.Exporter.Console.dll
+/Users/jayceonchang/VibeCode/elsa-statemachine/ElsaStateMachine.Host/bin/Debug/net8.0/OpenTelemetry.Exporter.OpenTelemetryProtocol.dll
+/Users/jayceonchang/VibeCode/elsa-statemachine/ElsaStateMachine.Host/bin/Debug/net8.0/OpenTelemetry.Exporter.Prometheus.AspNetCore.dll
+/Users/jayceonchang/VibeCode/elsa-statemachine/ElsaStateMachine.Host/bin/Debug/net8.0/OpenTelemetry.Extensions.Hosting.dll
+/Users/jayceonchang/VibeCode/elsa-statemachine/ElsaStateMachine.Host/bin/Debug/net8.0/OpenTelemetry.Instrumentation.AspNetCore.dll
+/Users/jayceonchang/VibeCode/elsa-statemachine/ElsaStateMachine.Host/bin/Debug/net8.0/OpenTelemetry.Instrumentation.Http.dll

@@ -1,6 +1,6 @@
 {
   "version": 2,
-  "dgSpecHash": "9zl3kU5Lz+Y=",
+  "dgSpecHash": "9Qg99+taJ2g=",
   "success": true,
   "projectFilePath": "/Users/jayceonchang/VibeCode/elsa-statemachine/ElsaStateMachine.Core/ElsaStateMachine.Core.csproj",
   "expectedPackageFiles": [
@@ -51,6 +51,7 @@
     "/Users/jayceonchang/.nuget/packages/microsoft.extensions.hosting.abstractions/9.0.11/microsoft.extensions.hosting.abstractions.9.0.11.nupkg.sha512",
     "/Users/jayceonchang/.nuget/packages/microsoft.extensions.logging/9.0.11/microsoft.extensions.logging.9.0.11.nupkg.sha512",
     "/Users/jayceonchang/.nuget/packages/microsoft.extensions.logging.abstractions/9.0.11/microsoft.extensions.logging.abstractions.9.0.11.nupkg.sha512",
+    "/Users/jayceonchang/.nuget/packages/microsoft.extensions.logging.configuration/8.0.0/microsoft.extensions.logging.configuration.8.0.0.nupkg.sha512",
     "/Users/jayceonchang/.nuget/packages/microsoft.extensions.options/9.0.11/microsoft.extensions.options.9.0.11.nupkg.sha512",
     "/Users/jayceonchang/.nuget/packages/microsoft.extensions.options.configurationextensions/9.0.11/microsoft.extensions.options.configurationextensions.9.0.11.nupkg.sha512",
     "/Users/jayceonchang/.nuget/packages/microsoft.extensions.primitives/9.0.11/microsoft.extensions.primitives.9.0.11.nupkg.sha512",
@@ -73,6 +74,9 @@
     "/Users/jayceonchang/.nuget/packages/nswag.generation/14.4.0/nswag.generation.14.4.0.nupkg.sha512",
     "/Users/jayceonchang/.nuget/packages/nswag.generation.aspnetcore/14.4.0/nswag.generation.aspnetcore.14.4.0.nupkg.sha512",
     "/Users/jayceonchang/.nuget/packages/open.linq.asyncextensions/1.2.0/open.linq.asyncextensions.1.2.0.nupkg.sha512",
+    "/Users/jayceonchang/.nuget/packages/opentelemetry/1.9.0/opentelemetry.1.9.0.nupkg.sha512",
+    "/Users/jayceonchang/.nuget/packages/opentelemetry.api/1.9.0/opentelemetry.api.1.9.0.nupkg.sha512",
+    "/Users/jayceonchang/.nuget/packages/opentelemetry.api.providerbuilderextensions/1.9.0/opentelemetry.api.providerbuilderextensions.1.9.0.nupkg.sha512",
     "/Users/jayceonchang/.nuget/packages/scrutor/6.1.0/scrutor.6.1.0.nupkg.sha512",
     "/Users/jayceonchang/.nuget/packages/shortguid/2.0.1/shortguid.2.0.1.nupkg.sha512",
     "/Users/jayceonchang/.nuget/packages/snappier/1.1.6/snappier.1.1.6.nupkg.sha512",
@@ -87,8 +91,8 @@
     "/Users/jayceonchang/.nuget/packages/throttledebounce/2.0.1/throttledebounce.2.0.1.nupkg.sha512",
     "/Users/jayceonchang/.nuget/packages/yamldotnet/16.3.0/yamldotnet.16.3.0.nupkg.sha512",
     "/Users/jayceonchang/.nuget/packages/zstdsharp.port/0.8.1/zstdsharp.port.0.8.1.nupkg.sha512",
-    "/Users/jayceonchang/.nuget/packages/microsoft.aspnetcore.app.ref/8.0.22/microsoft.aspnetcore.app.ref.8.0.22.nupkg.sha512",
-    "/Users/jayceonchang/.nuget/packages/microsoft.netcore.app.ref/8.0.22/microsoft.netcore.app.ref.8.0.22.nupkg.sha512"
+    "/Users/jayceonchang/.nuget/packages/microsoft.netcore.app.ref/8.0.22/microsoft.netcore.app.ref.8.0.22.nupkg.sha512",
+    "/Users/jayceonchang/.nuget/packages/microsoft.aspnetcore.app.ref/8.0.22/microsoft.aspnetcore.app.ref.8.0.22.nupkg.sha512"
   ],
   "logs": []
 }

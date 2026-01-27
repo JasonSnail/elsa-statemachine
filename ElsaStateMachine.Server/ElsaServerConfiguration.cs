@@ -9,6 +9,10 @@ using ElsaStateMachine.Core.Extensions;
 using FastEndpoints;
 using Microsoft.AspNetCore.Builder;
 using Microsoft.Extensions.DependencyInjection;
+using Microsoft.Extensions.Logging;
+using OpenTelemetry.Trace;
+using OpenTelemetry.Metrics;
+using OpenTelemetry.Resources;
 
 namespace ElsaStateMachine.Server;
 
@@ -86,6 +90,40 @@ public static class ElsaServerConfiguration
         // 註冊 Startup Task 自動建立預設用戶
         services.AddStartupTask<CreateDefaultUserTask>();
 
+        // OpenTelemetry Configuration
+        // Note: For now we use Console Exporter for verification. Ideally configurable.
+        services.AddOpenTelemetry()
+            .WithTracing(tracing =>
+            {
+                tracing
+                    .AddSource("Elsa.Workflows.Runtime")
+                    .AddSource("Elsa.Workflows.Management")
+                    .AddSource(Core.Telemetry.TelemetryConstants.ServiceName) // Domain Services
+                    .AddAspNetCoreInstrumentation()
+                    .AddHttpClientInstrumentation()
+                    .AddOtlpExporter(options => 
+                    {
+                        options.Endpoint = new Uri("http://localhost:4317");
+                    });
+            })
+            .WithMetrics(metrics =>
+            {
+                metrics
+                    .AddMeter(Core.Telemetry.TelemetryConstants.ServiceName) // Domain Services Meters
+                    .AddAspNetCoreInstrumentation()
+                    .AddOtlpExporter(options => 
+                    {
+                        options.Endpoint = new Uri("http://localhost:4317");
+                    });
+            })
+            .WithMetrics(metrics =>
+            {
+                metrics
+                    .AddAspNetCoreInstrumentation()
+                    .AddHttpClientInstrumentation()
+                    .AddPrometheusExporter(); // Scrape endpoint: /metrics
+            });
+
         return services;
     }
     /// <summary>
@@ -135,6 +173,16 @@ public static class ElsaServerConfiguration
     public static WebApplication UseElsaFastEndpointsApi(this WebApplication app)
     {
         app.UseWorkflowsApi();
+        return app;
+    }
+
+    /// <summary>
+    /// 啟用 OpenTelemetry Prometheus Scraping Endpoint.
+    /// 路徑: /metrics
+    /// </summary>
+    public static WebApplication UseElsaOpenTelemetry(this WebApplication app)
+    {
+        app.UseOpenTelemetryPrometheusScrapingEndpoint();
         return app;
     }
 }

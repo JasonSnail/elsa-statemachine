@@ -1,7 +1,9 @@
 using ElsaStateMachine.Core.Models.Domain;
 using ElsaStateMachine.Core.Services.Domain.Repositories;
 using ElsaStateMachine.Core.StateMachines.E90_Substrate;
+using ElsaStateMachine.Core.Telemetry;
 using Microsoft.Extensions.Logging;
+using System.Diagnostics;
 
 namespace ElsaStateMachine.Core.Services.Domain;
 
@@ -19,8 +21,15 @@ public class WaferDomainService
     /// <summary>
     /// 建立或取得 Wafer，設定初始位置為 Carrier Slot
     /// </summary>
+    /// <summary>
+    /// 建立或取得 Wafer，設定初始位置為 Carrier Slot
+    /// </summary>
     public async Task<Wafer> CreateOrGetWaferAsync(string id, string carrierId, int slot, CancellationToken cancellationToken = default)
     {
+        using var activity = TelemetryConstants.ActivitySource.StartActivity("Wafer.CreateOrGet");
+        activity?.SetTag("wafer.id", id);
+        activity?.SetTag("wafer.carrier_id", carrierId);
+
         var wafer = await _repository.GetAsync(id, cancellationToken);
         if (wafer == null)
         {
@@ -44,6 +53,7 @@ public class WaferDomainService
             };
             await _repository.SaveAsync(wafer, cancellationToken);
             _logger.LogInformation("Wafer {WaferId} created at {Location}", id, initialLocation);
+            activity?.AddEvent(new ActivityEvent("WaferCreated"));
         }
         return wafer;
     }
@@ -76,6 +86,12 @@ public class WaferDomainService
     /// </summary>
     public async Task TransferWaferAsync(string id, string toLocation, E90Trigger trigger, string? recipe = null, CancellationToken cancellationToken = default)
     {
+        using var activity = TelemetryConstants.ActivitySource.StartActivity("Wafer.Transfer");
+        activity?.SetTag("wafer.id", id);
+        activity?.SetTag("wafer.to_location", toLocation);
+        activity?.SetTag("wafer.trigger", trigger.ToString());
+        if (recipe != null) activity?.SetTag("wafer.recipe", recipe);
+
         var wafer = await _repository.GetAsync(id, cancellationToken);
         if (wafer == null) throw new KeyNotFoundException($"Wafer {id} not found");
 
@@ -83,8 +99,12 @@ public class WaferDomainService
 
         if (!sm.CanFire(trigger))
         {
-            throw new InvalidOperationException($"Cannot fire {trigger} on Wafer {id} in state {wafer.CurrentState}");
+            var ex = new InvalidOperationException($"Cannot fire {trigger} on Wafer {id} in state {wafer.CurrentState}");
+            activity?.SetStatus(ActivityStatusCode.Error, ex.Message);
+            throw ex;
         }
+
+        activity?.SetTag("wafer.location.from", wafer.CurrentLocation);
 
         // Record location change
         var record = new WaferLocationRecord
@@ -108,6 +128,7 @@ public class WaferDomainService
 
         _logger.LogInformation("Wafer {WaferId} transferred: {From} -> {To} (State: {State})", 
             id, wafer.PreviousLocation, wafer.CurrentLocation, wafer.CurrentState);
+        TelemetryConstants.WaferTransferredCounter.Add(1);
         await _repository.SaveAsync(wafer, cancellationToken);
     }
 

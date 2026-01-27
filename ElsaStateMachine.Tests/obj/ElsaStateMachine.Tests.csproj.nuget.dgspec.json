@@ -60,6 +60,14 @@
               "target": "Package",
               "version": "[9.0.11, )"
             },
+            "OpenTelemetry": {
+              "target": "Package",
+              "version": "[1.9.0, )"
+            },
+            "OpenTelemetry.Api": {
+              "target": "Package",
+              "version": "[1.9.0, )"
+            },
             "Stateless": {
               "target": "Package",
               "version": "[5.20.0, )"
@@ -122,6 +130,9 @@
             "projectReferences": {
               "/Users/jayceonchang/VibeCode/elsa-statemachine/ElsaStateMachine.Core/ElsaStateMachine.Core.csproj": {
                 "projectPath": "/Users/jayceonchang/VibeCode/elsa-statemachine/ElsaStateMachine.Core/ElsaStateMachine.Core.csproj"
+              },
+              "/Users/jayceonchang/VibeCode/elsa-statemachine/ElsaStateMachine.Workflows/ElsaStateMachine.Workflows.csproj": {
+                "projectPath": "/Users/jayceonchang/VibeCode/elsa-statemachine/ElsaStateMachine.Workflows/ElsaStateMachine.Workflows.csproj"
               }
             }
           }
@@ -145,6 +156,10 @@
             "Microsoft.NET.Test.Sdk": {
               "target": "Package",
               "version": "[17.14.1, )"
+            },
+            "Moq": {
+              "target": "Package",
+              "version": "[4.20.70, )"
             },
             "coverlet.collector": {
               "target": "Package",
@@ -450,6 +465,93 @@
             "System.Xml.XPath": "(,4.3.32767]",
             "System.Xml.XPath.XDocument": "(,5.0.32767]"
           }
+        }
+      }
+    },
+    "/Users/jayceonchang/VibeCode/elsa-statemachine/ElsaStateMachine.Workflows/ElsaStateMachine.Workflows.csproj": {
+      "version": "1.0.0",
+      "restore": {
+        "projectUniqueName": "/Users/jayceonchang/VibeCode/elsa-statemachine/ElsaStateMachine.Workflows/ElsaStateMachine.Workflows.csproj",
+        "projectName": "ElsaStateMachine.Workflows",
+        "projectPath": "/Users/jayceonchang/VibeCode/elsa-statemachine/ElsaStateMachine.Workflows/ElsaStateMachine.Workflows.csproj",
+        "packagesPath": "/Users/jayceonchang/.nuget/packages/",
+        "outputPath": "/Users/jayceonchang/VibeCode/elsa-statemachine/ElsaStateMachine.Workflows/obj/",
+        "projectStyle": "PackageReference",
+        "configFilePaths": [
+          "/Users/jayceonchang/.nuget/NuGet/NuGet.Config"
+        ],
+        "originalTargetFrameworks": [
+          "net8.0"
+        ],
+        "sources": {
+          "https://api.nuget.org/v3/index.json": {}
+        },
+        "frameworks": {
+          "net8.0": {
+            "targetAlias": "net8.0",
+            "projectReferences": {
+              "/Users/jayceonchang/VibeCode/elsa-statemachine/ElsaStateMachine.Core/ElsaStateMachine.Core.csproj": {
+                "projectPath": "/Users/jayceonchang/VibeCode/elsa-statemachine/ElsaStateMachine.Core/ElsaStateMachine.Core.csproj"
+              }
+            }
+          }
+        },
+        "warningProperties": {
+          "warnAsError": [
+            "NU1605"
+          ]
+        },
+        "restoreAuditProperties": {
+          "enableAudit": "true",
+          "auditLevel": "low",
+          "auditMode": "direct"
+        },
+        "SdkAnalysisLevel": "10.0.100"
+      },
+      "frameworks": {
+        "net8.0": {
+          "targetAlias": "net8.0",
+          "dependencies": {
+            "Elsa": {
+              "target": "Package",
+              "version": "[3.5.3, )"
+            },
+            "Elsa.CSharp": {
+              "target": "Package",
+              "version": "[3.5.3, )"
+            },
+            "Elsa.Scheduling": {
+              "target": "Package",
+              "version": "[3.5.3, )"
+            }
+          },
+          "imports": [
+            "net461",
+            "net462",
+            "net47",
+            "net471",
+            "net472",
+            "net48",
+            "net481"
+          ],
+          "assetTargetFallback": true,
+          "warn": true,
+          "downloadDependencies": [
+            {
+              "name": "Microsoft.AspNetCore.App.Ref",
+              "version": "[8.0.22, 8.0.22]"
+            },
+            {
+              "name": "Microsoft.NETCore.App.Ref",
+              "version": "[8.0.22, 8.0.22]"
+            }
+          ],
+          "frameworkReferences": {
+            "Microsoft.NETCore.App": {
+              "privateAssets": "all"
+            }
+          },
+          "runtimeIdentifierGraphPath": "/usr/local/share/dotnet/sdk/10.0.101/PortableRuntimeIdentifierGraph.json"
         }
       }
     }

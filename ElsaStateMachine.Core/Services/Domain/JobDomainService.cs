@@ -2,18 +2,22 @@ using ElsaStateMachine.Core.Models.Domain;
 using ElsaStateMachine.Core.Services.Domain.Repositories;
 using ElsaStateMachine.Core.StateMachines.E40_ProcessJob;
 using ElsaStateMachine.Core.StateMachines.E94_ControlJob;
+using ElsaStateMachine.Core.Telemetry;
 using Microsoft.Extensions.Logging;
+using System.Diagnostics;
 
 namespace ElsaStateMachine.Core.Services.Domain;
 
 public class JobDomainService
 {
     private readonly IJobRepository _repository;
+    private readonly IWaferRepository _waferRepository;
     private readonly ILogger<JobDomainService> _logger;
 
-    public JobDomainService(IJobRepository repository, ILogger<JobDomainService> logger)
+    public JobDomainService(IJobRepository repository, IWaferRepository waferRepository, ILogger<JobDomainService> logger)
     {
         _repository = repository;
+        _waferRepository = waferRepository;
         _logger = logger;
     }
 
@@ -21,9 +25,14 @@ public class JobDomainService
 
     public async Task<ControlJob> CreateControlJobAsync(string cjId, string carrierId, CancellationToken cancellationToken = default)
     {
+        using var activity = TelemetryConstants.ActivitySource.StartActivity("Job.CreateControlJob");
+        activity?.SetTag("job.cj_id", cjId);
+        activity?.SetTag("job.carrier_id", carrierId);
+
         var cj = new ControlJob { Id = cjId, CarrierId = carrierId };
         await _repository.SaveControlJobAsync(cj, cancellationToken);
         _logger.LogInformation("ControlJob {CjId} created for Carrier {CarrierId}", cjId, carrierId);
+        TelemetryConstants.ControlJobCreatedCounter.Add(1);
         return cj;
     }
 
@@ -58,22 +67,35 @@ public class JobDomainService
 
     public async Task<ProcessJob> CreateProcessJobAsync(string pjId, string cjId, string recipeId, CancellationToken cancellationToken = default)
     {
-        // Validate CJ exists
+        using var activity = TelemetryConstants.ActivitySource.StartActivity("Job.CreateProcessJob");
+        activity?.SetTag("job.pj_id", pjId);
+        activity?.SetTag("job.cj_id", cjId);
+        activity?.SetTag("job.recipe_id", recipeId);
+
+        // 1. Validate CJ exists
         var cj = await _repository.GetControlJobAsync(cjId, cancellationToken);
         if (cj == null) throw new KeyNotFoundException($"ControlJob {cjId} not found");
 
+        // 2. Fetch Wafers from Carrier
+        var wafers = await _waferRepository.GetByCarrierAsync(cj.CarrierId, cancellationToken);
+        var waferIds = wafers.Select(w => w.Id).ToList();
+
+        // 3. Create PJ with Material List
         var pj = new ProcessJob 
         { 
             Id = pjId, 
             ControlJobId = cjId,
-            RecipeId = recipeId
+            RecipeId = recipeId,
+            MaterialList = waferIds
         };
         
-        // Update CJ list
+        // 4. Update CJ and Save
         cj.ProcessJobIds.Add(pjId);
         await _repository.SaveControlJobAsync(cj, cancellationToken);
         
         await _repository.SaveProcessJobAsync(pj, cancellationToken);
+        _logger.LogInformation("ProcessJob {PjId} created with {Count} materials from Carrier {CarrierId}", pjId, waferIds.Count, cj.CarrierId);
+        
         return pj;
     }
 

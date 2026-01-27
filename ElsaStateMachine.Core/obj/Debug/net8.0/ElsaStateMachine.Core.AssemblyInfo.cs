@@ -13,7 +13,7 @@ using System.Reflection;
 [assembly: System.Reflection.AssemblyCompanyAttribute("ElsaStateMachine.Core")]
 [assembly: System.Reflection.AssemblyConfigurationAttribute("Debug")]
 [assembly: System.Reflection.AssemblyFileVersionAttribute("1.0.0.0")]
-[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+e249c36399c534a5d909df6105460d873a227542")]
+[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+bd424bc75ea70d5db1427bf3e2171d3d84a2ac3c")]
 [assembly: System.Reflection.AssemblyProductAttribute("ElsaStateMachine.Core")]
 [assembly: System.Reflection.AssemblyTitleAttribute("ElsaStateMachine.Core")]
 [assembly: System.Reflection.AssemblyVersionAttribute("1.0.0.0")]

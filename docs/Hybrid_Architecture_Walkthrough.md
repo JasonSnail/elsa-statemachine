@@ -64,6 +64,50 @@ Server 與 Host 專案皆編譯成功，相依性正確。
 2.  **DB Migration**: 將 In-Memory Repository 替換為 EF Core 實作。
 3.  **E2E Testing**: 執行完整的 Host 整合測試。
 
+## E40 Process Job Material Tracking 增強 (2026-01-28)
+
+根據使用需求，增強了 `ProcessJob` 與 `Wafer` 的關聯追蹤能力。
+
+### 新增功能
+**MaterialList 自動填入**
+- 在建立 `ProcessJob` 時，`JobDomainService` 會自動查詢 Carrier 內的 Wafer。
+- 將 Wafer ID 列表自動填入 `ProcessJob.MaterialList`。
+
+### 程式碼範例
+```csharp
+// 建立 PJ 時，自動關聯 Carrier 中的 Wafers
+var pj = await jobService.CreateProcessJobAsync("PJ-001", "CJ-001", "RECIPE-A");
+
+// 結果: pj.MaterialList 包含 ["W-001", "W-002", "W-003"]
+```
+
+---
+
+## Legacy Global State Integration (2026-01-28)
+
+針對 Host VB.NET 遺留的全域變數與業務邏輯，採用 **Service Facade Pattern** 進行整合。
+
+### 核心設計
+1. **Core 層**: 定義 `ILegacyService` 介面 (C#)，描述業務意圖。
+2. **Host 層**: 實作 `LegacyServiceFacade` (VB.NET)，封裝 `SyncLock` 與 `GlobalVariables` 存取。
+3. **Workflows 層**: 使用 `ILegacyService` 開發 Activity，完全解耦。
+
+### 範例
+```vb
+' Host (VB.NET): 封裝髒活
+Public Sub IncrementProductionCount(lotId As String) Implements ILegacyService.IncrementProductionCount
+    SyncLock _lock
+        GlobalVariables.ProductionCount += 1
+        ' ... 更新 UI 或 Legacy Dashboard
+    End SyncLock
+End Sub
+```
+
+```csharp
+// Workflow (C# Activity): 乾淨呼叫
+legacyService.IncrementProductionCount(lotId);
+```
+
 ---
 
 ## E90 Wafer Location Tracking 擴充 (2026-01-26)

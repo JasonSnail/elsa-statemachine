@@ -1,24 +1,16 @@
 services:
-  elsa-studio:
-    image: ghcr.io/elsa-workflows/elsa-studio-v3:latest
-    container_name: elsa-studio
-    ports:
-      - "5001:80"
+  jaeger:
+    image: jaegertracing/all-in-one:latest
+    container_name: jaeger
     environment:
-      - ELSA__SERVER__BASEADDRESS=http://localhost:5000/elsa/api
-    depends_on:
-      - elsa-web-host
+      - COLLECTOR_OTLP_ENABLED=true
+    ports:
+      - "16686:16686" # Web UI
+      - "4317:4317" # OTLP gRPC
+      - "4318:4318" # OTLP HTTP
+    networks:
+      - elsa-net
 
-  elsa-web-host:
-    build:
-      context: .
-      dockerfile: Dockerfile
-    container_name: elsa-web-host
-    environment:
-      - ASPNETCORE_ENVIRONMENT=Development
-      - ASPNETCORE_URLS=http://+:5000
-    ports:
-      - "5000:5000"
-    volumes:
-      - ./ElsaStateMachine.Host/configs:/app/configs
-      - ./ElsaStateMachine.Host/gem_config.json:/app/gem_config.json
+networks:
+  elsa-net:
+    driver: bridge

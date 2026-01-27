@@ -37,6 +37,7 @@ Module Program
         ConfigureElsaServices(builder.Services)
         ConfigureApiServices(builder.Services)
         ConfigureSimulation(builder.Services, builder.Configuration)
+        ConfigureLegacyServices(builder.Services)
 
         Dim app = builder.Build()
 
@@ -55,6 +56,9 @@ Module Program
                 options.RoutePrefix = "swagger"
             End Sub)
         End If
+
+        ' Configure Metrics Endpoint (/metrics)
+        app.UseElsaOpenTelemetry()
 
         ' Map API Endpoints
         app.MapWorkflowApi()
@@ -265,5 +269,13 @@ Module Program
     End Sub
     ' (CreateAdminUserAsync removed)
 
+
+    ''' <summary>
+    ''' Configure Legacy Integration Services.
+    ''' </summary>
+    Private Sub ConfigureLegacyServices(services As IServiceCollection)
+        ' Register the Legacy Facade as the implementation of ILegacyService
+        services.AddSingleton(Of ILegacyService, Services.LegacyServiceFacade)()
+    End Sub
 
 End Module

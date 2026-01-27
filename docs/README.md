@@ -6,6 +6,8 @@
 ## 架構設計
 - [Hybrid_Stateless_Elsa_Architecture_Plan.md](Hybrid_Stateless_Elsa_Architecture_Plan.md) - 混合式架構規劃
 - [Architecture_PRDv3.md](Architecture_PRDv3.md) - PRDv3 架構設計
+- [Event_Driven_Mechanism.md](Event_Driven_Mechanism.md) - 事件驅動機制詳解
+- [Legacy_State_Integration_Plan.md](Legacy_State_Integration_Plan.md) - Legacy 狀態整合規劃
 - [Hybrid_Architecture_Walkthrough.md](Hybrid_Architecture_Walkthrough.md) - 重構總結與驗證
 
 ## SEMI 標準整合
@@ -19,6 +21,7 @@
 
 ## Elsa Studio
 - [ElsaStudio_Dashboard_Integration.md](ElsaStudio_Dashboard_Integration.md) - Dashboard 整合
+- [OpenTelemetry_Implementation_Plan.md](OpenTelemetry_Implementation_Plan.md) - 可觀測性與指標監控指南
 
 ---
 
